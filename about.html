@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Tentang Kami | Taman Wisata Alam Gunung Pancar</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries">
+  </script>
+
+  <!-- Google Fonts: Manrope + Inter + Material Symbols -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&family=Inter:wght@400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    rel="stylesheet"
+  />
+
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-tint": "#455f88",
+            secondary: "#0061a5",
+            primary: "#002045",
+            "text-navy": "#2D3748",
+            "border-subtle": "#E2E8F0",
+            "secondary-container": "#66affe",
+            error: "#ba1a1a",
+            surface: "#f9f9f9",
+            "secondary-fixed": "#d2e4ff",
+            "on-tertiary": "#ffffff",
+            "primary-container": "#1a365d",
+            "tertiary-container": "#4f2e00",
+            "outline-variant": "#c4c6cf",
+            "on-tertiary-container": "#c6955e",
+            "on-background": "#1a1c1c",
+            "on-error": "#ffffff",
+            "inverse-primary": "#adc7f7",
+            "on-secondary-fixed-variant": "#00497e",
+            background: "#f9f9f9",
+            "primary-fixed": "#d6e3ff",
+            "on-secondary": "#ffffff",
+            "surface-ice": "#F7FAFC",
+            "on-primary-fixed-variant": "#2d476f",
+            "on-primary-fixed": "#001b3c",
+            "on-secondary-container": "#004172",
+            "surface-variant": "#e2e2e2",
+            "surface-container-highest": "#e2e2e2",
+            outline: "#74777f",
+            "on-tertiary-fixed-variant": "#633f0f",
+            "surface-dim": "#dadada",
+            "surface-bright": "#f9f9f9",
+            "tertiary-fixed": "#ffddba",
+            "surface-container-low": "#f3f3f4",
+            "surface-container-lowest": "#ffffff",
+            "on-error-container": "#93000a",
+            "on-secondary-fixed": "#001d37",
+            "on-primary-container": "#86a0cd",
+            "surface-container": "#eeeeee",
+            "on-tertiary-fixed": "#2b1700",
+            "on-primary": "#ffffff",
+            "on-surface-variant": "#43474e",
+            "error-container": "#ffdad6",
+            "on-surface": "#1a1c1c",
+            tertiary: "#321b00",
+            "primary-fixed-dim": "#adc7f7",
+            "inverse-surface": "#2f3131",
+            "inverse-on-surface": "#f0f1f1",
+            "tertiary-fixed-dim": "#f2bc82",
+            "surface-container-high": "#e8e8e8",
+            "secondary-fixed-dim": "#9fcaff",
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px",
+          },
+          spacing: {
+            "margin-desktop": "64px",
+            "section-gap": "120px",
+            "element-gap": "32px",
+            "container-max": "1280px",
+            gutter: "24px",
+            "margin-mobile": "20px",
+          },
+          fontFamily: {
+            "headline-md": ["Manrope"],
+            "label-sm": ["Inter"],
+            "display-lg": ["Manrope"],
+            "body-md": ["Inter"],
+            "headline-lg": ["Manrope"],
+            "display-lg-mobile": ["Manrope"],
+            "body-lg": ["Inter"],
+            "label-lg": ["Inter"],
+          },
+          fontSize: {
+            "headline-md": [
+              "24px",
+              { lineHeight: "32px", fontWeight: "700" },
+            ],
+            "label-sm": [
+              "12px",
+              { lineHeight: "16px", fontWeight: "500" },
+            ],
+            "display-lg": [
+              "48px",
+              {
+                lineHeight: "56px",
+                letterSpacing: "-0.02em",
+                fontWeight: "800",
+              },
+            ],
+            "body-md": [
+              "16px",
+              { lineHeight: "26px", fontWeight: "400" },
+            ],
+            "headline-lg": [
+              "32px",
+              { lineHeight: "40px", fontWeight: "700" },
+            ],
+            "display-lg-mobile": [
+              "32px",
+              {
+                lineHeight: "40px",
+                letterSpacing: "-0.02em",
+                fontWeight: "800",
+              },
+            ],
+            "body-lg": [
+              "18px",
+              { lineHeight: "30px", fontWeight: "400" },
+            ],
+            "label-lg": [
+              "14px",
+              {
+                lineHeight: "20px",
+                letterSpacing: "0.05em",
+                fontWeight: "600",
+              },
+            ],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+    }
+    .material-symbols-outlined[data-weight="fill"] {
+      font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24;
+    }
+  </style>
+</head>
+
+<body
+  class="bg-surface-container-lowest text-on-surface font-body-md antialiased overflow-x-hidden"
+>
+  <!-- ============================================================ -->
+  <!-- TOP NAV BAR                                                   -->
+  <!-- ============================================================ -->
+  <nav
+  class="bg-surface-container-lowest/90 backdrop-blur-md top-0 sticky z-50 shadow-sm border-b border-border-subtle"
+>
+  <div
+    class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-2 max-w-container-max mx-auto"
+  >
+    <!-- Logo + Brand -->
+    <div class="flex items-center gap-3 cursor-pointer">
+      <img
+        alt="Logo Cibuluhland"
+        class="h-14 w-auto object-contain"
+        src="https://www.adventuraja.com/_nuxt/img/logo-adventuraja.e56723f.png"
+      />
+    </div>
+
+    <!-- Desktop Nav -->
+    <div class="hidden md:flex items-center gap-6">
+      <a
+        class="text-on-surface-variant hover:text-secondary transition-colors font-label-lg text-label-lg"
+        href="index.html"
+        >Beranda</a
+      >
+      <a
+        class="text-secondary font-bold border-b-2 border-secondary pb-1 font-label-lg text-label-lg transition-all"
+        href="about.html"
+        >Tentang</a
+      >
+      <a
+        class="text-on-surface-variant hover:text-secondary transition-colors font-label-lg text-label-lg"
+        href="activities.html"
+        >Aktivitas</a
+      >
+      <a
+        class="text-on-surface-variant hover:text-secondary transition-colors font-label-lg text-label-lg"
+        href="facilities.html"
+        >Fasilitas</a
+      >
+      <a
+        class="text-on-surface-variant hover:text-secondary transition-colors font-label-lg text-label-lg"
+        href="gallery.html"
+        >Galeri</a
+      >
+      <a
+        class="text-on-surface-variant hover:text-secondary transition-colors font-label-lg text-label-lg"
+        href="contact.html"
+        >Kontak</a
+      >
+    </div>
+
+    <!-- Desktop Book Now -->
+    <div class="hidden md:block">
+      <button
+        class="bg-primary-container text-on-primary font-label-lg text-label-lg px-4 py-2 rounded-lg hover:bg-primary transition-colors flex items-center gap-2"
+      >
+        Pesan Sekarang
+      </button>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <button
+      id="menu-toggle"
+      class="md:hidden text-primary"
+      aria-label="Buka menu navigasi"
+      aria-expanded="false"
+    >
+      <span id="menu-icon" class="material-symbols-outlined text-3xl"
+        >menu</span
+      >
+    </button>
+  </div>
+
+  <!-- Mobile Nav Panel -->
+  <div
+    id="mobile-menu"
+    class="md:hidden hidden px-margin-mobile pb-6 pt-2 border-t border-border-subtle bg-surface-container-lowest/95 backdrop-blur-md"
+  >
+    <div class="flex flex-col gap-4">
+      <a
+        class="text-on-surface-variant hover:text-secondary transition-colors font-label-lg text-label-lg"
+        href="index.html"
+        >Beranda</a
+      >
+      <a
+        class="text-secondary font-bold font-label-lg text-label-lg"
+        href="about.html"
+        >Tentang</a
+      >
+      <a
+        class="text-on-surface-variant hover:text-secondary transition-colors font-label-lg text-label-lg"
+        href="activities.html"
+        >Aktivitas</a
+      >
+      <a
+        class="text-on-surface-variant hover:text-secondary transition-colors font-label-lg text-label-lg"
+        href="facilities.html"
+        >Fasilitas</a
+      >
+      <a
+        class="text-on-surface-variant hover:text-secondary transition-colors font-label-lg text-label-lg"
+        href="gallery.html"
+        >Galeri</a
+      >
+      <a
+        class="text-on-surface-variant hover:text-secondary transition-colors font-label-lg text-label-lg"
+        href="contact.html"
+        >Kontak</a
+      >
+      <button
+        class="bg-primary-container text-on-primary font-label-lg text-label-lg px-4 py-2 rounded-lg hover:bg-primary transition-colors w-full mt-2"
+      >
+        Pesan Sekarang
+      </button>
+    </div>
+  </div>
+</nav>
+
+  <!-- ============================================================ -->
+  <!-- HERO SECTION                                                  -->
+  <!-- ============================================================ -->
+  <main>
+    <section
+      class="relative w-full min-h-[60vh] flex items-center justify-center bg-surface-ice mb-section-gap overflow-hidden"
+    >
+      <div class="absolute inset-0 z-0">
+        <img
+          alt="Hutan pinus di Gunung Pancar"
+          class="w-full h-full object-cover opacity-90 object-center"
+          src="https://lh3.googleusercontent.com/aida/AP1WRLvGPKlB7kEd_ZbURPQtJwp6tRgNhfFnM__myHGoJtUXd7XC1VNyBN-twFiapNaOuOoYeu0Fjrv1o0X_F70Sl8U5gf5CCilGkVKOsDHkN3XEvD6wXcFW2OAoMth1mUqdH1MGhf8eIdxiXzoMqIVKBvd2NtNnDPwNj2LnMMldC4Uz0nXrigSKzZfVCfTcqwFw05LKGuLz9ZWoSe_krgKtll_9YPlWGGvMe9VqY0DRQ3nPQM_8Z4ELxIv8"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-primary-container/80 to-transparent"></div>
+      </div>
+
+      <div
+        class="relative z-10 w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-20 text-on-primary"
+      >
+        <div class="max-w-2xl">
+          <span
+            class="font-label-lg text-label-lg uppercase tracking-wider text-secondary-fixed mb-4 block"
+            >Taman Wisata Alam</span
+          >
+          <h1
+            class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg mb-6 leading-tight"
+          >
+            Melestarikan <br />Warisan Hutan Pinus
+          </h1>
+          <p
+            class="font-body-lg text-body-lg text-inverse-on-surface opacity-90 mb-8 max-w-xl"
+          >
+            Tempat perlindungan berupa udara segar pegunungan dan keindahan
+            alam. Taman Wisata Alam Gunung Pancar berdedikasi pada konservasi,
+            pariwisata berkelanjutan, dan menyediakan tempat berlindung bagi
+            mereka yang ingin terhubung dengan alam.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- OUR MISSION & STORY                                           -->
+    <!-- ============================================================ -->
+    <section
+      class="w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-section-gap"
+    >
+      <div
+        class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-center"
+      >
+        <div class="md:col-span-5 order-2 md:order-1 flex flex-col gap-element-gap">
+          <div>
+            <h2 class="font-headline-lg text-headline-lg text-primary mb-4">
+              Misi Kami
+            </h2>
+            <p
+              class="font-body-md text-body-md text-on-surface-variant mb-6 leading-relaxed"
+            >
+              Melindungi dan merawat ekosistem unik Gunung Pancar sambil
+              membangun lingkungan berkelanjutan di mana pengunjung dapat
+              menikmati, belajar, dan bersantai. Kami menjembatani kesenjangan
+              antara kehidupan perkotaan dan ketenangan alam.
+            </p>
+          </div>
+
+          <div
+            class="bg-surface-ice rounded-xl p-8 border border-border-subtle shadow-sm hover:shadow-[0_10px_30px_rgba(26,54,93,0.05)] transition-shadow duration-300"
+          >
+            <span
+              class="material-symbols-outlined text-secondary text-4xl mb-4"
+              data-icon="nature_people"
+              data-weight="fill"
+              >nature_people</span
+            >
+            <h3 class="font-headline-md text-headline-md text-primary mb-2">
+              Utamakan Komunitas
+            </h3>
+            <p class="font-body-md text-body-md text-on-surface-variant">
+              Memberdayakan masyarakat lokal melalui inisiatif pariwisata
+              berkelanjutan dan program edukasi lingkungan.
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="md:col-span-7 order-1 md:order-2 relative h-[500px] w-full rounded-xl overflow-hidden shadow-sm border border-border-subtle"
+        >
+          <img
+            alt="Pengunjung menikmati alam di Gunung Pancar"
+            class="w-full h-full object-cover"
+            src="https://lh3.googleusercontent.com/aida/AP1WRLtcacaTJz5Xys-RCztd238lvQU5faWZP0eMQfnamiO9EAARxTx82zWe2IS5P5Rpc5OeIA9VtnITUULg72zw6B_x7nqEItM9MAXj4HE1hOYUkjyz--jGqw19YSOU3D-TPxOJyYW3vXZjAiVH5r5gQtUauGe_niGOEhqlyJFVOMN-f8T3b52KP74-URpl30Qs214UyY0TR2TZOtxAl-VPK2sximwjIf0aU1VxpeYqWKuaM5SyH0_vCvQ6lQ"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SUSTAINABILITY PILLARS                                        -->
+    <!-- ============================================================ -->
+    <section class="w-full bg-primary text-on-primary py-section-gap mb-section-gap">
+      <div
+        class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop"
+      >
+        <div class="text-center mb-16">
+          <h2 class="font-headline-lg text-headline-lg text-on-primary mb-4">
+            Keberlanjutan di Hati
+          </h2>
+          <p
+            class="font-body-lg text-body-lg text-inverse-on-surface max-w-2xl mx-auto opacity-90"
+          >
+            Komitmen kami tidak hanya menyediakan destinasi yang indah, tetapi
+            juga konservasi aktif.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+          <!-- Pillar 1 -->
+          <div
+            class="bg-primary-container p-8 rounded-xl border border-white/10 flex flex-col items-center text-center"
+          >
+            <div
+              class="w-16 h-16 bg-secondary-fixed rounded-full flex items-center justify-center mb-6 text-primary"
+            >
+              <span
+                class="material-symbols-outlined text-3xl"
+                data-icon="forest"
+                data-weight="fill"
+                >forest</span
+              >
+            </div>
+            <h3 class="font-headline-md text-headline-md text-on-primary mb-3">
+              Konservasi Hutan
+            </h3>
+            <p class="font-body-md text-body-md text-inverse-on-surface opacity-80">
+              Menjaga keutuhan ekosistem hutan pinus melalui pemantauan ketat
+              dan upaya reboisasi.
+            </p>
+          </div>
+
+          <!-- Pillar 2 -->
+          <div
+            class="bg-primary-container p-8 rounded-xl border border-white/10 flex flex-col items-center text-center"
+          >
+            <div
+              class="w-16 h-16 bg-secondary-fixed rounded-full flex items-center justify-center mb-6 text-primary"
+            >
+              <span
+                class="material-symbols-outlined text-3xl"
+                data-icon="recycling"
+                data-weight="fill"
+                >recycling</span
+              >
+            </div>
+            <h3 class="font-headline-md text-headline-md text-on-primary mb-3">
+              Inisiatif Nol Sampah
+            </h3>
+            <p class="font-body-md text-body-md text-inverse-on-surface opacity-80">
+              Menerapkan sistem pengelolaan sampah yang komprehensif di seluruh
+              area perkemahan dan rekreasi.
+            </p>
+          </div>
+
+          <!-- Pillar 3 -->
+          <div
+            class="bg-primary-container p-8 rounded-xl border border-white/10 flex flex-col items-center text-center"
+          >
+            <div
+              class="w-16 h-16 bg-secondary-fixed rounded-full flex items-center justify-center mb-6 text-primary"
+            >
+              <span
+                class="material-symbols-outlined text-3xl"
+                data-icon="eco"
+                data-weight="fill"
+                >eco</span
+              >
+            </div>
+            <h3 class="font-headline-md text-headline-md text-on-primary mb-3">
+              Edukasi Lingkungan
+            </h3>
+            <p class="font-body-md text-body-md text-inverse-on-surface opacity-80">
+              Membimbing retret perusahaan dan sekolah tentang tanggung jawab
+              lingkungan dan pelestarian alam.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================ -->
+  <!-- FOOTER                                                        -->
+  <!-- ============================================================ -->
+  <footer class="bg-primary text-on-primary w-full">
+    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-16">
+      <div
+        class="grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-surface-tint pb-12 mb-8"
+      >
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-3 mb-6">
+            <img
+              alt="Logo Cibuluhland"
+              class="h-10 w-10 object-contain brightness-0 invert"
+              src="https://www.adventuraja.com/_nuxt/img/logo-adventuraja.e56723f.png"
+            />
+            <span
+              class="font-headline-lg text-headline-lg font-bold text-on-primary"
+              >Cibuluhland</span
+            >
+          </div>
+          <p
+            class="font-body-md text-body-md text-on-primary-container max-w-[400px]"
+          >
+            Tempat pelarian alami Anda di Sentul, Bogor. Menyediakan
+            pengalaman luar ruangan premium, perkemahan, dan ruang acara di
+            tengah hutan pinus.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-headline-md text-[18px] mb-4">Tautan Cepat</h4>
+          <ul class="space-y-3 font-body-md text-body-md text-on-primary-container">
+            <li>
+              <a
+                class="hover:text-secondary-container transition-colors"
+                href="about.html"
+                >Tentang Kami</a
+              >
+            </li>
+            <li>
+              <a
+                class="hover:text-secondary-container transition-colors"
+                href="activities.html"
+                >Aktivitas</a
+              >
+            </li>
+            <li>
+              <a
+                class="hover:text-secondary-container transition-colors"
+                href="facilities.html"
+                >Fasilitias</a
+              >
+            </li>
+            <li>
+              <a
+                class="hover:text-secondary-container transition-colors"
+                href="gallery.html"
+                >Galeri</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-headline-md text-[18px] mb-4">Kontak</h4>
+          <ul class="space-y-3 font-body-md text-body-md text-on-primary-container">
+            <li class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[20px]"
+                >location_on</span
+              >
+              <span>Sentul, Babakan Madang, Bogor</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[20px]">chat</span>
+              <span>WA: +62 838 5335 9389</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+        <p class="font-body-md text-body-md text-on-primary-container text-sm">
+          &copy; 2024 Taman Wisata Alam Gunung Pancar. Hak cipta dilindungi.
+        </p>
+        <div class="flex gap-6 font-body-md text-body-md text-sm">
+          <a
+            class="text-on-primary-container hover:text-secondary-container transition-colors"
+            href="#"
+            >Kebijakan Privasi</a
+          >
+          <a
+            class="text-on-primary-container hover:text-secondary-container transition-colors"
+            href="#"
+            >Ketentuan Layanan</a
+          >
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================ -->
+  <!-- MOBILE MENU TOGGLE SCRIPT                                    -->
+  <!-- ============================================================ -->
+  <script>
+    (function () {
+      var toggle = document.getElementById("menu-toggle");
+      var menu = document.getElementById("mobile-menu");
+      var icon = document.getElementById("menu-icon");
+
+      if (!toggle || !menu || !icon) return;
+
+      toggle.addEventListener("click", function () {
+        var isOpen = !menu.classList.contains("hidden");
+
+        menu.classList.toggle("hidden");
+        icon.textContent = isOpen ? "menu" : "close";
+        toggle.setAttribute("aria-expanded", !isOpen);
+      });
+    })();
+  </script>
+</body>
+</html>

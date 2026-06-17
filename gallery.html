@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Galeri | Taman Wisata Alam Gunung Pancar</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries">
+  </script>
+
+  <!-- Google Fonts: Manrope + Inter + Material Symbols -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&family=Inter:wght@400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    rel="stylesheet"
+  />
+
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-tint": "#455f88",
+            secondary: "#0061a5",
+            primary: "#002045",
+            "text-navy": "#2D3748",
+            "border-subtle": "#E2E8F0",
+            "secondary-container": "#66affe",
+            error: "#ba1a1a",
+            surface: "#f9f9f9",
+            "secondary-fixed": "#d2e4ff",
+            "on-tertiary": "#ffffff",
+            "primary-container": "#1a365d",
+            "tertiary-container": "#4f2e00",
+            "outline-variant": "#c4c6cf",
+            "on-tertiary-container": "#c6955e",
+            "on-background": "#1a1c1c",
+            "on-error": "#ffffff",
+            "inverse-primary": "#adc7f7",
+            "on-secondary-fixed-variant": "#00497e",
+            background: "#f9f9f9",
+            "primary-fixed": "#d6e3ff",
+            "on-secondary": "#ffffff",
+            "surface-ice": "#F7FAFC",
+            "on-primary-fixed-variant": "#2d476f",
+            "on-primary-fixed": "#001b3c",
+            "on-secondary-container": "#004172",
+            "surface-variant": "#e2e2e2",
+            "surface-container-highest": "#e2e2e2",
+            outline: "#74777f",
+            "on-tertiary-fixed-variant": "#633f0f",
+            "surface-dim": "#dadada",
+            "surface-bright": "#f9f9f9",
+            "tertiary-fixed": "#ffddba",
+            "surface-container-low": "#f3f3f4",
+            "surface-container-lowest": "#ffffff",
+            "on-error-container": "#93000a",
+            "on-secondary-fixed": "#001d37",
+            "on-primary-container": "#86a0cd",
+            "surface-container": "#eeeeee",
+            "on-tertiary-fixed": "#2b1700",
+            "on-primary": "#ffffff",
+            "on-surface-variant": "#43474e",
+            "error-container": "#ffdad6",
+            "on-surface": "#1a1c1c",
+            tertiary: "#321b00",
+            "primary-fixed-dim": "#adc7f7",
+            "inverse-surface": "#2f3131",
+            "inverse-on-surface": "#f0f1f1",
+            "tertiary-fixed-dim": "#f2bc82",
+            "surface-container-high": "#e8e8e8",
+            "secondary-fixed-dim": "#9fcaff",
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px",
+          },
+          spacing: {
+            "margin-desktop": "64px",
+            "section-gap": "120px",
+            "element-gap": "32px",
+            "container-max": "1280px",
+            gutter: "24px",
+            "margin-mobile": "20px",
+          },
+          fontFamily: {
+            "headline-md": ["Manrope"],
+            "label-sm": ["Inter"],
+            "display-lg": ["Manrope"],
+            "body-md": ["Inter"],
+            "headline-lg": ["Manrope"],
+            "display-lg-mobile": ["Manrope"],
+            "body-lg": ["Inter"],
+            "label-lg": ["Inter"],
+          },
+          fontSize: {
+            "headline-md": [
+              "24px",
+              { lineHeight: "32px", fontWeight: "700" },
+            ],
+            "label-sm": [
+              "12px",
+              { lineHeight: "16px", fontWeight: "500" },
+            ],
+            "display-lg": [
+              "48px",
+              {
+                lineHeight: "56px",
+                letterSpacing: "-0.02em",
+                fontWeight: "800",
+              },
+            ],
+            "body-md": [
+              "16px",
+              { lineHeight: "26px", fontWeight: "400" },
+            ],
+            "headline-lg": [
+              "32px",
+              { lineHeight: "40px", fontWeight: "700" },
+            ],
+            "display-lg-mobile": [
+              "32px",
+              {
+                lineHeight: "40px",
+                letterSpacing: "-0.02em",
+                fontWeight: "800",
+              },
+            ],
+            "body-lg": [
+              "18px",
+              { lineHeight: "30px", fontWeight: "400" },
+            ],
+            "label-lg": [
+              "14px",
+              {
+                lineHeight: "20px",
+                letterSpacing: "0.05em",
+                fontWeight: "600",
+              },
+            ],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+    }
+    .icon-fill {
+      font-variation-settings: "FILL" 1;
+    }
+    .soft-shadow {
+      box-shadow: 0 10px 30px rgba(26, 54, 93, 0.05);
+    }
+
+    .masonry-grid {
+      column-count: 1;
+      column-gap: 24px;
+    }
+    @media (min-width: 768px) {
+      .masonry-grid { column-count: 2; }
+    }
+    @media (min-width: 1024px) {
+      .masonry-grid { column-count: 3; }
+    }
+    .masonry-item {
+      break-inside: avoid;
+      margin-bottom: 24px;
+    }
+
+    .gallery-item-hover .overlay {
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .gallery-item-hover:hover .overlay {
+      opacity: 1;
+    }
+    .gallery-item-hover img {
+      transition: transform 0.5s ease;
+    }
+    .gallery-item-hover:hover img {
+      transform: scale(1.05);
+    }
+
+    #lightbox {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    #lightbox.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  </style>
+</head>
+
+<body
+  class="bg-surface-container-lowest text-on-surface font-body-md antialiased overflow-x-hidden"
+>
+  <!-- ============================================================ -->
+  <!-- TOP NAV BAR                                                   -->
+  <!-- ============================================================ -->
+ <nav
+  class="bg-surface-container-lowest/90 backdrop-blur-md top-0 sticky z-50 shadow-sm border-b border-border-subtle"
+>
+  <div
+    class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-2 max-w-container-max mx-auto"
+  >
+    <!-- Logo + Brand -->
+    <div class="flex items-center gap-3 cursor-pointer">
+      <img
+        alt="Logo Cibuluhland"
+        class="h-14 w-auto object-contain"
+        src="https://www.adventuraja.com/_nuxt/img/logo-adventuraja.e56723f.png"
+      />
+    </div>
+
+    <!-- Desktop Nav -->
+    <div class="hidden md:flex items-center gap-6">
+      <a
+        class="text-on-surface-variant hover:text-secondary transition-colors font-label-lg text-label-lg"
+        href="index.html"
+        >Beranda</a
+      >
+      <a
+        class="text-on-surface-variant hover:text-secondary transition-colors font-label-lg text-label-lg"
+        href="about.html"
+        >Tentang</a
+      >
+      <a
+        class="text-on-surface-variant hover:text-secondary transition-colors font-label-lg text-label-lg"
+        href="activities.html"
+        >Aktivitas</a
+      >
+      <a
+        class="text-on-surface-variant hover:text-secondary transition-colors font-label-lg text-label-lg"
+        href="facilities.html"
+        >Fasilitas</a
+      >
+      <a
+        class="text-secondary font-bold border-b-2 border-secondary pb-1 font-label-lg text-label-lg transition-all"
+        href="gallery.html"
+        >Galeri</a
+      >
+      <a
+        class="text-on-surface-variant hover:text-secondary transition-colors font-label-lg text-label-lg"
+        href="contact.html"
+        >Kontak</a
+      >
+    </div>
+
+    <!-- Desktop Book Now -->
+    <div class="hidden md:block">
+      <button
+        class="bg-primary-container text-on-primary font-label-lg text-label-lg px-4 py-2 rounded-lg hover:bg-primary transition-colors flex items-center gap-2"
+      >
+        Pesan Sekarang
+      </button>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <button
+      id="menu-toggle"
+      class="md:hidden text-primary"
+      aria-label="Buka menu navigasi"
+      aria-expanded="false"
+    >
+      <span id="menu-icon" class="material-symbols-outlined text-3xl"
+        >menu</span
+      >
+    </button>
+  </div>
+
+  <!-- Mobile Nav Panel -->
+  <div
+    id="mobile-menu"
+    class="md:hidden hidden px-margin-mobile pb-6 pt-2 border-t border-border-subtle bg-surface-container-lowest/95 backdrop-blur-md"
+  >
+    <div class="flex flex-col gap-4">
+      <a
+        class="text-on-surface-variant hover:text-secondary transition-colors font-label-lg text-label-lg"
+        href="index.html"
+        >Beranda</a
+      >
+      <a
+        class="text-on-surface-variant hover:text-secondary transition-colors font-label-lg text-label-lg"
+        href="about.html"
+        >Tentang</a
+      >
+      <a
+        class="text-on-surface-variant hover:text-secondary transition-colors font-label-lg text-label-lg"
+        href="activities.html"
+        >Aktivitas</a
+      >
+      <a
+        class="text-on-surface-variant hover:text-secondary transition-colors font-label-lg text-label-lg"
+        href="facilities.html"
+        >Fasilitas</a
+      >
+      <a
+        class="text-secondary font-bold font-label-lg text-label-lg"
+        href="gallery.html"
+        >Galeri</a
+      >
+      <a
+        class="text-on-surface-variant hover:text-secondary transition-colors font-label-lg text-label-lg"
+        href="contact.html"
+        >Kontak</a
+      >
+      <button
+        class="bg-primary-container text-on-primary font-label-lg text-label-lg px-4 py-2 rounded-lg hover:bg-primary transition-colors w-full mt-2"
+      >
+        Pesan Sekarang
+      </button>
+    </div>
+  </div>
+</nav>
+  <!-- ============================================================ -->
+  <!-- HERO SECTION                                                  -->
+  <!-- ============================================================ -->
+  <main>
+    <section
+      class="relative w-full min-h-[60vh] flex items-center justify-center bg-surface-ice mb-section-gap overflow-hidden"
+    >
+      <div class="absolute inset-0 z-0">
+        <img
+          alt="Hutan pinus di Gunung Pancar"
+          class="w-full h-full object-cover opacity-90 object-center"
+          src="https://lh3.googleusercontent.com/aida/AP1WRLugtQLPtLS108K8FYc-f69_5Itvb6ryqNHZZVhTzGpIyJg99f1e9Ub52TMKanhfJHvhvv8Q3ysVbwaAook4q5sXhRZnh3ZMOJMHEZ7GX06pH3ZgYFlBwD6qmZvMcurwhXKDLactuiu3JEYmRp0HPeGZggl9sHYA_jGkWW89t8E_DYlBzZKRWmczGXrGvdEIbglVTfjXGv9T3s94PqJrxejiiYlinDYKxhRES4ElLsfhgKFYd437N9eE"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-primary-container/80 to-transparent"></div>
+      </div>
+
+      <div
+        class="relative z-10 w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-20 text-on-primary"
+      >
+        <div class="max-w-2xl">
+          <span
+            class="font-label-lg text-label-lg uppercase tracking-wider text-secondary-fixed mb-4 block"
+            >Galeri</span
+          >
+          <h1
+            class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg mb-6 leading-tight"
+          >
+            Mengabadikan Keindahan Alam
+          </h1>
+          <p
+            class="font-body-lg text-body-lg text-inverse-on-surface opacity-90 mb-8 max-w-xl"
+          >
+            Jelajahi pemandangan menakjubkan, hutan pinus yang lebat, dan area
+            perkemahan yang tenang di Taman Wisata Alam Gunung Pancar melalui
+            galeri kurasi kami.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- GALLERY CATEGORY CHIPS                                       -->
+    <!-- ============================================================ -->
+    <section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto pt-section-gap mb-12 flex flex-wrap justify-center gap-3">
+      <button class="px-4 py-2 rounded-full bg-primary text-on-primary font-label-sm text-label-sm shadow-sm transition-transform hover:-translate-y-0.5 active:scale-95">Semua Foto</button>
+      <button class="px-4 py-2 rounded-full bg-surface-ice border border-border-subtle text-primary font-label-sm text-label-sm hover:bg-primary-fixed transition-colors active:scale-95">Hutan Pinus</button>
+      <button class="px-4 py-2 rounded-full bg-surface-ice border border-border-subtle text-primary font-label-sm text-label-sm hover:bg-primary-fixed transition-colors active:scale-95">Perkemahan</button>
+      <button class="px-4 py-2 rounded-full bg-surface-ice border border-border-subtle text-primary font-label-sm text-label-sm hover:bg-primary-fixed transition-colors active:scale-95">Aktivitas</button>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- MASONRY GALLERY                                              -->
+    <!-- ============================================================ -->
+    <section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto pb-section-gap">
+      <div class="masonry-grid">
+        <!-- Item 1 -->
+        <div class="masonry-item rounded-xl overflow-hidden relative cursor-pointer gallery-item-hover group shadow-sm border border-border-subtle" onclick="openLightbox('https://lh3.googleusercontent.com/aida/AP1WRLugtQLPtLS108K8FYc-f69_5Itvb6ryqNHZZVhTzGpIyJg99f1e9Ub52TMKanhfJHvhvv8Q3ysVbwaAook4q5sXhRZnh3ZMOJMHEZ7GX06pH3ZgYFlBwD6qmZvMcurwhXKDLactuiu3JEYmRp0HPeGZggl9sHYA_jGkWW89t8E_DYlBzZKRWmczGXrGvdEIbglVTfjXGv9T3s94PqJrxejiiYlinDYKxhRES4ElLsfhgKFYd437N9eE', 'Hutan pinus yang luas di Gunung Pancar diterangi cahaya pagi hari.')">
+          <div class="relative w-full overflow-hidden bg-surface-variant rounded-xl aspect-[1.78]">
+            <img alt="Hutan Pinus" class="w-full h-full object-cover rounded-xl" loading="lazy" src="https://lh3.googleusercontent.com/aida/AP1WRLugtQLPtLS108K8FYc-f69_5Itvb6ryqNHZZVhTzGpIyJg99f1e9Ub52TMKanhfJHvhvv8Q3ysVbwaAook4q5sXhRZnh3ZMOJMHEZ7GX06pH3ZgYFlBwD6qmZvMcurwhXKDLactuiu3JEYmRp0HPeGZggl9sHYA_jGkWW89t8E_DYlBzZKRWmczGXrGvdEIbglVTfjXGv9T3s94PqJrxejiiYlinDYKxhRES4ElLsfhgKFYd437N9eE"/>
+            <div class="overlay absolute inset-0 bg-primary/40 flex items-center justify-center backdrop-blur-[2px] rounded-xl">
+              <span class="material-symbols-outlined text-white text-4xl drop-shadow-md">zoom_in</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="masonry-item rounded-xl overflow-hidden relative cursor-pointer gallery-item-hover group shadow-sm border border-border-subtle" onclick="openLightbox('https://lh3.googleusercontent.com/aida/AP1WRLusiIsTNXZc2iF6TYc8Jwmb0lgbmm-oqMZ7CkoYZh8sgjTILR-kv9lRYoIev9Gg0ZER0ttpR3RLuC1yoxirP_7G1iXED2MicZJjwxbgzIB0lIGSOrAMZD7rMiEBeaoTKPBQ6UNxJ7rNXLhJDpKk7no6G98uMlHMvs43aC7ZPOZdaVdYnJlQ-_j7AUi_BDLT1qC7GBOfeIFtSnH6ZrAFow4T-WD87QB5CJxOS7r6Gyt3vkW5jgd4xk2XUQ', 'Potret indah di tengah alam Taman Wisata Alam.')">
+          <div class="relative w-full overflow-hidden bg-surface-variant rounded-xl aspect-[0.8]">
+            <img alt="Potret alam" class="w-full h-full object-cover rounded-xl" loading="lazy" src="https://lh3.googleusercontent.com/aida/AP1WRLusiIsTNXZc2iF6TYc8Jwmb0lgbmm-oqMZ7CkoYZh8sgjTILR-kv9lRYoIev9Gg0ZER0ttpR3RLuC1yoxirP_7G1iXED2MicZJjwxbgzIB0lIGSOrAMZD7rMiEBeaoTKPBQ6UNxJ7rNXLhJDpKk7no6G98uMlHMvs43aC7ZPOZdaVdYnJlQ-_j7AUi_BDLT1qC7GBOfeIFtSnH6ZrAFow4T-WD87QB5CJxOS7r6Gyt3vkW5jgd4xk2XUQ"/>
+            <div class="overlay absolute inset-0 bg-primary/40 flex items-center justify-center backdrop-blur-[2px] rounded-xl">
+              <span class="material-symbols-outlined text-white text-4xl drop-shadow-md">zoom_in</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="masonry-item rounded-xl overflow-hidden relative cursor-pointer gallery-item-hover group shadow-sm border border-border-subtle" onclick="openLightbox('https://lh3.googleusercontent.com/aida/AP1WRLv_OuxJPUOrM77Kpm9LWhMIzYKpiLn5yEZShSY6N0QS82QrsaN7KNRx7MsQin3DyOA61GTmcjSJyj3dzfDMnXCr4eykEPgJfLfQc4ZbGhdhrNNrvH-I2QNDeC6-FP3-9dypcGbmZxXKebOX107Fmb8QlwYF9Tm0mg-VZUfFoh-yeK7gFDP0G0E84uv7HHP8551GnhVLOZrbl8EsXNLw6saYXj4zKkTV0GH9DHIUOw8R3CiWt6_ye8ReaQ', 'Area perkemahan di antara pepohonan, cocok untuk liburan akhir pekan.')">
+          <div class="relative w-full overflow-hidden bg-surface-variant rounded-xl aspect-[1.33]">
+            <img alt="Area Perkemahan" class="w-full h-full object-cover rounded-xl" loading="lazy" src="https://lh3.googleusercontent.com/aida/AP1WRLv_OuxJPUOrM77Kpm9LWhMIzYKpiLn5yEZShSY6N0QS82QrsaN7KNRx7MsQin3DyOA61GTmcjSJyj3dzfDMnXCr4eykEPgJfLfQc4ZbGhdhrNNrvH-I2QNDeC6-FP3-9dypcGbmZxXKebOX107Fmb8QlwYF9Tm0mg-VZUfFoh-yeK7gFDP0G0E84uv7HHP8551GnhVLOZrbl8EsXNLw6saYXj4zKkTV0GH9DHIUOw8R3CiWt6_ye8ReaQ"/>
+            <div class="overlay absolute inset-0 bg-primary/40 flex items-center justify-center backdrop-blur-[2px] rounded-xl">
+              <span class="material-symbols-outlined text-white text-4xl drop-shadow-md">zoom_in</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="masonry-item rounded-xl overflow-hidden relative cursor-pointer gallery-item-hover group shadow-sm border border-border-subtle" onclick="openLightbox('https://lh3.googleusercontent.com/aida/AP1WRLt1a4BUfTtYH7fBlBEXnHGU4pkZSJkZ85kKu4hh4-K_dsheNyPEogPASiq3wIiRKnmiKTZvO-I8WRs9nbVJYmTzC_hbpSPy13OGuBaKupCJPooRSu6AfL-9bPsq5NPrSlA0Ghua9MUPlNyK-hEMw85eBr2Xz1pH-OwKraHZYIytmv3BnnYGaeDBQJ9Ld8V9tm2aUV7vcyiICcxSFQBtZyg7RZUB49McB53XzGXlR1qJGepMWARFIspyuw', 'Menjelajahi jalur indah dan keindahan alam taman.')">
+          <div class="relative w-full overflow-hidden bg-surface-variant rounded-xl aspect-[1.5]">
+            <img alt="Aktivitas Taman" class="w-full h-full object-cover rounded-xl" loading="lazy" src="https://lh3.googleusercontent.com/aida/AP1WRLt1a4BUfTtYH7fBlBEXnHGU4pkZSJkZ85kKu4hh4-K_dsheNyPEogPASiq3wIiRKnmiKTZvO-I8WRs9nbVJYmTzC_hbpSPy13OGuBaKupCJPooRSu6AfL-9bPsq5NPrSlA0Ghua9MUPlNyK-hEMw85eBr2Xz1pH-OwKraHZYIytmv3BnnYGaeDBQJ9Ld8V9tm2aUV7vcyiICcxSFQBtZyg7RZUB49McB53XzGXlR1qJGepMWARFIspyuw"/>
+            <div class="overlay absolute inset-0 bg-primary/40 flex items-center justify-center backdrop-blur-[2px] rounded-xl">
+              <span class="material-symbols-outlined text-white text-4xl drop-shadow-md">zoom_in</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="masonry-item rounded-xl overflow-hidden relative cursor-pointer gallery-item-hover group shadow-sm border border-border-subtle" onclick="openLightbox('https://lh3.googleusercontent.com/aida/AP1WRLv8M2piMiSjJ9BZYBaKhMyAIgMe3O-r2_CmfjKh2y_kEFBg0ra-44wZ_9s4gFuwy1w6eBcJZTAeTe3m3_HDB9-mL54F40_pmAUaLF4Yy-8zs_RUET3vX2QA5A9fixN8azyLh3Cmc2f1IqPnBcrfrlKjn1GFLNXgBUuownFcyWEVS51t-dI1VxjbK_fCeyalygKbrEjieqZqixIldP-eji3zQuSa9yXOqRcvOI-ec3MzNE3DcjEgFQm_', 'Tenda didirikan di lingkungan yang tenang di Sentul Bogor.')">
+          <div class="relative w-full overflow-hidden bg-surface-variant rounded-xl aspect-[1.83]">
+            <img alt="Perkemahan Sentul" class="w-full h-full object-cover rounded-xl" loading="lazy" src="https://lh3.googleusercontent.com/aida/AP1WRLv8M2piMiSjJ9BZYBaKhMyAIgMe3O-r2_CmfjKh2y_kEFBg0ra-44wZ_9s4gFuwy1w6eBcJZTAeTe3m3_HDB9-mL54F40_pmAUaLF4Yy-8zs_RUET3vX2QA5A9fixN8azyLh3Cmc2f1IqPnBcrfrlKjn1GFLNXgBUuownFcyWEVS51t-dI1VxjbK_fCeyalygKbrEjieqZqixIldP-eji3zQuSa9yXOqRcvOI-ec3MzNE3DcjEgFQm_"/>
+            <div class="overlay absolute inset-0 bg-primary/40 flex items-center justify-center backdrop-blur-[2px] rounded-xl">
+              <span class="material-symbols-outlined text-white text-4xl drop-shadow-md">zoom_in</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 6 -->
+        <div class="masonry-item rounded-xl overflow-hidden relative cursor-pointer gallery-item-hover group shadow-sm border border-border-subtle" onclick="openLightbox('https://lh3.googleusercontent.com/aida/AP1WRLugtQLPtLS108K8FYc-f69_5Itvb6ryqNHZZVhTzGpIyJg99f1e9Ub52TMKanhfJHvhvv8Q3ysVbwaAook4q5sXhRZnh3ZMOJMHEZ7GX06pH3ZgYFlBwD6qmZvMcurwhXKDLactuiu3JEYmRp0HPeGZggl9sHYA_jGkWW89t8E_DYlBzZKRWmczGXrGvdEIbglVTfjXGv9T3s94PqJrxejiiYlinDYKxhRES4ElLsfhgKFYd437N9eE', 'Cahaya matahari menembus kanopi lebat hutan pinus.')">
+          <div class="relative w-full overflow-hidden bg-surface-variant rounded-xl aspect-[1.2]">
+            <img alt="Hutan Pinus Alternatif" class="w-full h-full object-cover rounded-xl" loading="lazy" src="https://lh3.googleusercontent.com/aida/AP1WRLugtQLPtLS108K8FYc-f69_5Itvb6ryqNHZZVhTzGpIyJg99f1e9Ub52TMKanhfJHvhvv8Q3ysVbwaAook4q5sXhRZnh3ZMOJMHEZ7GX06pH3ZgYFlBwD6qmZvMcurwhXKDLactuiu3JEYmRp0HPeGZggl9sHYA_jGkWW89t8E_DYlBzZKRWmczGXrGvdEIbglVTfjXGv9T3s94PqJrxejiiYlinDYKxhRES4ElLsfhgKFYd437N9eE"/>
+            <div class="overlay absolute inset-0 bg-primary/40 flex items-center justify-center backdrop-blur-[2px] rounded-xl">
+              <span class="material-symbols-outlined text-white text-4xl drop-shadow-md">zoom_in</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- LIGHTBOX MODAL                                               -->
+    <!-- ============================================================ -->
+    <div class="fixed inset-0 z-[100] bg-black/90 backdrop-blur-sm flex flex-col items-center justify-center p-4" id="lightbox">
+      <button class="absolute top-6 right-6 text-white hover:text-secondary-fixed transition-colors p-2 rounded-full bg-white/10 hover:bg-white/20" onclick="closeLightbox()">
+        <span class="material-symbols-outlined text-3xl">close</span>
+      </button>
+      <div class="relative max-w-5xl w-full max-h-[80vh] flex items-center justify-center">
+        <img alt="Gambar galeri diperbesar" class="max-w-full max-h-[80vh] object-contain rounded-lg shadow-2xl" id="lightbox-img" src=""/>
+      </div>
+      <p class="text-white mt-6 font-body-md text-body-md text-center max-w-2xl px-4 opacity-90" id="lightbox-caption"></p>
+    </div>
+  </main>
+
+  <!-- ============================================================ -->
+  <!-- FOOTER                                                        -->
+  <!-- ============================================================ -->
+  <footer class="bg-primary text-on-primary w-full">
+    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-16">
+      <div
+        class="grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-surface-tint pb-12 mb-8"
+      >
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-3 mb-6">
+            <img
+              alt="Logo Cibuluhland"
+              class="h-10 w-10 object-contain brightness-0 invert"
+              src="https://www.adventuraja.com/_nuxt/img/logo-adventuraja.e56723f.png"
+            />
+            <span
+              class="font-headline-lg text-headline-lg font-bold text-on-primary"
+              >Cibuluhland</span
+            >
+          </div>
+          <p
+            class="font-body-md text-body-md text-on-primary-container max-w-[400px]"
+          >
+            Tempat pelarian alami Anda di Sentul, Bogor. Menyediakan
+            pengalaman luar ruangan premium, perkemahan, dan ruang acara di
+            tengah hutan pinus.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-headline-md text-[18px] mb-4">Tautan Cepat</h4>
+          <ul class="space-y-3 font-body-md text-body-md text-on-primary-container">
+            <li>
+              <a class="hover:text-secondary-container transition-colors" href="about.html"
+                >Tentang Kami</a
+              >
+            </li>
+            <li>
+              <a class="hover:text-secondary-container transition-colors" href="activities.html"
+                >Aktivitas</a
+              >
+            </li>
+            <li>
+              <a class="hover:text-secondary-container transition-colors" href="facilities.html"
+                >Facilitas</a
+              >
+            </li>
+            <li>
+              <a class="hover:text-secondary-container transition-colors" href="gallery.html"
+                >Galeri</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-headline-md text-[18px] mb-4">Kontak</h4>
+          <ul class="space-y-3 font-body-md text-body-md text-on-primary-container">
+            <li class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[20px]"
+                >location_on</span
+              >
+              <span>Sentul, Babakan Madang, Bogor</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[20px]">chat</span>
+              <span>WA: +62 838 5335 9389</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+        <p class="font-body-md text-body-md text-on-primary-container text-sm">
+          &copy; 2024 Taman Wisata Alam Gunung Pancar. Hak cipta dilindungi.
+        </p>
+        <div class="flex gap-6 font-body-md text-body-md text-sm">
+          <a
+            class="text-on-primary-container hover:text-secondary-container transition-colors"
+            href="#"
+            >Kebijakan Privasi</a
+          >
+          <a
+            class="text-on-primary-container hover:text-secondary-container transition-colors"
+            href="#"
+            >Ketentuan Layanan</a
+          >
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================ -->
+  <!-- MOBILE MENU TOGGLE + LIGHTBOX SCRIPT                         -->
+  <!-- ============================================================ -->
+  <script>
+    (function () {
+      var toggle = document.getElementById("menu-toggle");
+      var menu = document.getElementById("mobile-menu");
+      var icon = document.getElementById("menu-icon");
+
+      if (!toggle || !menu || !icon) return;
+
+      toggle.addEventListener("click", function () {
+        var isOpen = !menu.classList.contains("hidden");
+
+        menu.classList.toggle("hidden");
+        icon.textContent = isOpen ? "menu" : "close";
+        toggle.setAttribute("aria-expanded", !isOpen);
+      });
+    })();
+
+    var lightbox = document.getElementById('lightbox');
+    var lightboxImg = document.getElementById('lightbox-img');
+    var lightboxCaption = document.getElementById('lightbox-caption');
+
+    function openLightbox(imgSrc, captionText) {
+      lightboxImg.src = imgSrc;
+      lightboxCaption.textContent = captionText;
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('active');
+      setTimeout(function () {
+        lightboxImg.src = '';
+        lightboxCaption.textContent = '';
+      }, 300);
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+        closeLightbox();
+      }
+    });
+
+    lightbox.addEventListener('click', function (e) {
+      if (e.target === lightbox) {
+        closeLightbox();
+      }
+    });
+  </script>
+</body>
+</html>

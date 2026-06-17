@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Aktivitas | Taman Wisata Alam Gunung Pancar</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries">
+  </script>
+
+  <!-- Google Fonts: Manrope + Inter + Material Symbols -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&family=Inter:wght@400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    rel="stylesheet"
+  />
+
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-tint": "#455f88",
+            secondary: "#0061a5",
+            primary: "#002045",
+            "text-navy": "#2D3748",
+            "border-subtle": "#E2E8F0",
+            "secondary-container": "#66affe",
+            error: "#ba1a1a",
+            surface: "#f9f9f9",
+            "secondary-fixed": "#d2e4ff",
+            "on-tertiary": "#ffffff",
+            "primary-container": "#1a365d",
+            "tertiary-container": "#4f2e00",
+            "outline-variant": "#c4c6cf",
+            "on-tertiary-container": "#c6955e",
+            "on-background": "#1a1c1c",
+            "on-error": "#ffffff",
+            "inverse-primary": "#adc7f7",
+            "on-secondary-fixed-variant": "#00497e",
+            background: "#f9f9f9",
+            "primary-fixed": "#d6e3ff",
+            "on-secondary": "#ffffff",
+            "surface-ice": "#F7FAFC",
+            "on-primary-fixed-variant": "#2d476f",
+            "on-primary-fixed": "#001b3c",
+            "on-secondary-container": "#004172",
+            "surface-variant": "#e2e2e2",
+            "surface-container-highest": "#e2e2e2",
+            outline: "#74777f",
+            "on-tertiary-fixed-variant": "#633f0f",
+            "surface-dim": "#dadada",
+            "surface-bright": "#f9f9f9",
+            "tertiary-fixed": "#ffddba",
+            "surface-container-low": "#f3f3f4",
+            "surface-container-lowest": "#ffffff",
+            "on-error-container": "#93000a",
+            "on-secondary-fixed": "#001d37",
+            "on-primary-container": "#86a0cd",
+            "surface-container": "#eeeeee",
+            "on-tertiary-fixed": "#2b1700",
+            "on-primary": "#ffffff",
+            "on-surface-variant": "#43474e",
+            "error-container": "#ffdad6",
+            "on-surface": "#1a1c1c",
+            tertiary: "#321b00",
+            "primary-fixed-dim": "#adc7f7",
+            "inverse-surface": "#2f3131",
+            "inverse-on-surface": "#f0f1f1",
+            "tertiary-fixed-dim": "#f2bc82",
+            "surface-container-high": "#e8e8e8",
+            "secondary-fixed-dim": "#9fcaff",
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px",
+          },
+          spacing: {
+            "margin-desktop": "64px",
+            "section-gap": "120px",
+            "element-gap": "32px",
+            "container-max": "1280px",
+            gutter: "24px",
+            "margin-mobile": "20px",
+          },
+          fontFamily: {
+            "headline-md": ["Manrope"],
+            "label-sm": ["Inter"],
+            "display-lg": ["Manrope"],
+            "body-md": ["Inter"],
+            "headline-lg": ["Manrope"],
+            "display-lg-mobile": ["Manrope"],
+            "body-lg": ["Inter"],
+            "label-lg": ["Inter"],
+          },
+          fontSize: {
+            "headline-md": [
+              "24px",
+              { lineHeight: "32px", fontWeight: "700" },
+            ],
+            "label-sm": [
+              "12px",
+              { lineHeight: "16px", fontWeight: "500" },
+            ],
+            "display-lg": [
+              "48px",
+              {
+                lineHeight: "56px",
+                letterSpacing: "-0.02em",
+                fontWeight: "800",
+              },
+            ],
+            "body-md": [
+              "16px",
+              { lineHeight: "26px", fontWeight: "400" },
+            ],
+            "headline-lg": [
+              "32px",
+              { lineHeight: "40px", fontWeight: "700" },
+            ],
+            "display-lg-mobile": [
+              "32px",
+              {
+                lineHeight: "40px",
+                letterSpacing: "-0.02em",
+                fontWeight: "800",
+              },
+            ],
+            "body-lg": [
+              "18px",
+              { lineHeight: "30px", fontWeight: "400" },
+            ],
+            "label-lg": [
+              "14px",
+              {
+                lineHeight: "20px",
+                letterSpacing: "0.05em",
+                fontWeight: "600",
+              },
+            ],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+    }
+    .material-symbols-outlined[data-weight="fill"] {
+      font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24;
+    }
+    .activity-card-hover:hover {
+      box-shadow: 0 10px 30px rgba(26, 54, 93, 0.05);
+      transform: translateY(-4px);
+      transition: all 0.3s ease;
+    }
+    .modal-overlay {
+      animation: overlayIn 0.2s ease-out;
+    }
+    .modal-content {
+      animation: modalIn 0.25s ease-out;
+    }
+    @keyframes overlayIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.95) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+  </style>
+</head>
+
+<body
+  class="bg-surface-container-lowest text-on-surface font-body-md antialiased overflow-x-hidden"
+>
+  <!-- ============================================================ -->
+  <!-- TOP NAV BAR                                                   -->
+  <!-- ============================================================ -->
+ <nav
+  class="bg-surface-container-lowest/90 backdrop-blur-md top-0 sticky z-50 shadow-sm border-b border-border-subtle"
+>
+  <div
+    class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-2 max-w-container-max mx-auto"
+  >
+    <!-- Logo + Brand -->
+    <div class="flex items-center gap-3 cursor-pointer">
+      <img
+        alt="Logo Cibuluhland"
+        class="h-14 w-auto object-contain"
+        src="https://www.adventuraja.com/_nuxt/img/logo-adventuraja.e56723f.png"
+      />
+    </div>
+
+    <!-- Desktop Nav -->
+    <div class="hidden md:flex items-center gap-6">
+      <a
+        class="text-on-surface-variant hover:text-secondary transition-colors font-label-lg text-label-lg"
+        href="index.html"
+        >Beranda</a
+      >
+      <a
+        class="text-on-surface-variant hover:text-secondary transition-colors font-label-lg text-label-lg"
+        href="about.html"
+        >Tentang</a
+      >
+      <a
+        class="text-secondary font-bold border-b-2 border-secondary pb-1 font-label-lg text-label-lg transition-all"
+        href="activities.html"
+        >Aktivitas</a
+      >
+      <a
+        class="text-on-surface-variant hover:text-secondary transition-colors font-label-lg text-label-lg"
+        href="facilities.html"
+        >Fasilitas</a
+      >
+      <a
+        class="text-on-surface-variant hover:text-secondary transition-colors font-label-lg text-label-lg"
+        href="gallery.html"
+        >Galeri</a
+      >
+      <a
+        class="text-on-surface-variant hover:text-secondary transition-colors font-label-lg text-label-lg"
+        href="contact.html"
+        >Kontak</a
+      >
+    </div>
+
+    <!-- Desktop Book Now -->
+    <div class="hidden md:block">
+      <button
+        class="bg-primary-container text-on-primary font-label-lg text-label-lg px-4 py-2 rounded-lg hover:bg-primary transition-colors flex items-center gap-2"
+      >
+        Pesan Sekarang
+      </button>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <button
+      id="menu-toggle"
+      class="md:hidden text-primary"
+      aria-label="Buka menu navigasi"
+      aria-expanded="false"
+    >
+      <span id="menu-icon" class="material-symbols-outlined text-3xl"
+        >menu</span
+      >
+    </button>
+  </div>
+
+  <!-- Mobile Nav Panel -->
+  <div
+    id="mobile-menu"
+    class="md:hidden hidden px-margin-mobile pb-6 pt-2 border-t border-border-subtle bg-surface-container-lowest/95 backdrop-blur-md"
+  >
+    <div class="flex flex-col gap-4">
+      <a
+        class="text-on-surface-variant hover:text-secondary transition-colors font-label-lg text-label-lg"
+        href="index.html"
+        >Beranda</a
+      >
+      <a
+        class="text-on-surface-variant hover:text-secondary transition-colors font-label-lg text-label-lg"
+        href="about.html"
+        >Tentang</a
+      >
+      <a
+        class="text-secondary font-bold font-label-lg text-label-lg"
+        href="activities.html"
+        >Aktivitas</a
+      >
+      <a
+        class="text-on-surface-variant hover:text-secondary transition-colors font-label-lg text-label-lg"
+        href="facilities.html"
+        >Fasilitas</a
+      >
+      <a
+        class="text-on-surface-variant hover:text-secondary transition-colors font-label-lg text-label-lg"
+        href="gallery.html"
+        >Galeri</a
+      >
+      <a
+        class="text-on-surface-variant hover:text-secondary transition-colors font-label-lg text-label-lg"
+        href="contact.html"
+        >Kontak</a
+      >
+      <button
+        class="bg-primary-container text-on-primary font-label-lg text-label-lg px-4 py-2 rounded-lg hover:bg-primary transition-colors w-full mt-2"
+      >
+        Pesan Sekarang
+      </button>
+    </div>
+  </div>
+</nav>
+
+  <!-- ============================================================ -->
+  <!-- HERO SECTION                                                  -->
+  <!-- ============================================================ -->
+  <main>
+    <section
+      class="relative w-full min-h-[60vh] flex items-center justify-center bg-surface-ice mb-section-gap overflow-hidden"
+    >
+      <div class="absolute inset-0 z-0">
+        <img
+          alt="Hutan pinus di Gunung Pancar"
+          class="w-full h-full object-cover opacity-90 object-center"
+          src="https://lh3.googleusercontent.com/aida/AP1WRLvkVWrM9whkemwBm1cLMTvr1QVf7GqoeGhdSzD40En86DFVtkuCErjnJ4Z1Ht7fOJVE2gY3rcMKjGWZXeejtlz9QXKbRhAXJlIHgKy8MT7nEsaMyNo1zCekaObP3o8-WhHkFvwpqV04xAsscqODNOCGfs8LTz9-xYwInB6EwST9wQbWxY37z-1By_ncNVqEhlL3Dek6Bq2FSuydi6s1a_GqsJ9DwMPzTD76FVwdUzq-fdv8dXhJGlct"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-primary-container/80 to-transparent"></div>
+      </div>
+
+      <div
+        class="relative z-10 w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-20 text-on-primary"
+      >
+        <div class="max-w-2xl">
+          <span
+            class="font-label-lg text-label-lg uppercase tracking-wider text-secondary-fixed mb-4 block"
+            >Aktivitas</span
+          >
+          <h1
+            class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg mb-6 leading-tight"
+          >
+            Jelajahi Keindahan Alam Bebas
+          </h1>
+          <p
+            class="font-body-lg text-body-lg text-inverse-on-surface opacity-90 mb-8 max-w-xl"
+          >
+            Temukan berbagai aktivitas yang dirancang untuk pencari petualangan,
+            keluarga, dan tim perusahaan di tengah hutan pinus Gunung Pancar yang
+            menakjubkan.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- ACTIVITIES BENTO GRID                                         -->
+    <!-- ============================================================ -->
+    <section
+      class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-section-gap"
+    >
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+        <!-- Camping Card (Large 8 cols) -->
+        <article
+          class="col-span-1 md:col-span-8 bg-surface-container-lowest rounded-xl border border-border-subtle overflow-hidden activity-card-hover flex flex-col md:flex-row"
+        >
+          <div class="w-full md:w-1/2 h-64 md:h-auto bg-surface-container relative">
+            <img
+              alt="Camping"
+              class="w-full h-full object-cover"
+              src="https://lh3.googleusercontent.com/aida/AP1WRLsRixveQtlTkmasSB_BJVNhnHbg8sMNG0biz0WIyHFZ4msqPmflenSyuw4gzUjbFt4pL_RMvDaYRjPas95fFOyEgfvOr-oKD3QHa_HnYQBIPH0cNHKx4tilhIPI-yrc2winJF4-ZkGNt9r2t7eNPFwumdff_u_4bW3jrHwgHG941zFIUIbN66w18L1VYf-k4KtFmx2mDMW2DXkwTQjGy92-NoFNbF90bQzoeitHN6zwGnnv5gh_r_q_Zg"
+            />
+            <div
+              class="absolute top-4 left-4 bg-secondary-fixed text-primary px-3 py-1 rounded-full font-label-sm text-label-sm"
+            >
+              Alam
+            </div>
+          </div>
+          <div class="p-6 md:p-8 flex flex-col justify-between w-full md:w-1/2">
+            <div>
+              <h2 class="font-headline-lg text-headline-lg text-primary mb-4">
+                Camping Klasik
+              </h2>
+              <p class="font-body-md text-body-md text-on-surface-variant mb-4">
+                Rasakan keindahan alam di bawah bintang. Area perkemahan kami
+                menawarkan ruang yang aman dan luas, dikelilingi pohon pinus
+                yang menjulang tinggi. Cocok untuk keluarga dan teman yang ingin
+                melepaskan diri.
+              </p>
+              <!-- Info strip -->
+              <div class="flex flex-wrap gap-3 mb-4 text-xs text-on-surface-variant">
+                <span class="flex items-center gap-1">
+                  <span class="material-symbols-outlined text-secondary text-[16px]">schedule</span>
+                  Check-in 14.00
+                </span>
+                <span class="flex items-center gap-1">
+                  <span class="material-symbols-outlined text-secondary text-[16px]">group</span>
+                  2-6 org per tenda
+                </span>
+                <span class="flex items-center gap-1">
+                  <span class="material-symbols-outlined text-secondary text-[16px]">local_fire_department</span>
+                  Api unggun malam
+                </span>
+              </div>
+              <!-- Features -->
+              <ul class="space-y-2 mb-5">
+                <li class="flex items-start gap-2 text-sm text-on-surface-variant">
+                  <span class="material-symbols-outlined text-secondary text-[18px] mt-0.5">check_circle</span>
+                  Tenda + matras + sleeping bag tersedia
+                </li>
+                <li class="flex items-start gap-2 text-sm text-on-surface-variant">
+                  <span class="material-symbols-outlined text-secondary text-[18px] mt-0.5">check_circle</span>
+                  Area parkir dekat lokasi camping
+                </li>
+                <li class="flex items-start gap-2 text-sm text-on-surface-variant">
+                  <span class="material-symbols-outlined text-secondary text-[18px] mt-0.5">check_circle</span>
+                  Toilet & mushola umum
+                </li>
+              </ul>
+              <div
+                class="flex items-center gap-2 mb-6 text-on-surface-variant"
+              >
+                <span class="material-symbols-outlined text-secondary text-sm"
+                  >payments</span
+                >
+                <span class="font-label-lg text-label-lg"
+                  >Mulai Rp 100.000 / malam</span
+                >
+              </div>
+            </div>
+            <button
+              onclick="openModal('camping')"
+              class="bg-primary text-on-primary font-label-lg text-label-lg px-6 py-3 rounded-lg font-bold self-start hover:opacity-80 transition-all w-full md:w-auto text-center cursor-pointer"
+            >
+              Selengkapnya
+            </button>
+          </div>
+        </article>
+
+        <!-- Glamping Card (4 cols, tall) -->
+        <article
+          class="col-span-1 md:col-span-4 bg-surface-container-lowest rounded-xl border border-border-subtle overflow-hidden activity-card-hover flex flex-col"
+        >
+          <div class="w-full h-48 md:h-64 bg-surface-container relative">
+            <img
+              alt="Glamping"
+              class="w-full h-full object-cover"
+              src="https://lh3.googleusercontent.com/aida/AP1WRLtIUYCgzk2rA_1RNMkMXS4aFRliA1OB_ek6gd9R1lb_T-44gDaCsdPNxhY5R68K5-UuJiMLE1VN3lGaI77Zf8jyZQHNPAO2cVQe0xa0Tu1Uz8juCk-kwN-qrN9ODfyJyDdDqK5nLkKCl_fWyW6We-5wQ-dd3EOwzgjAiq0vids32YIG6sqNpsHa59xtIdAy3cozT4Yja-EL694yheH00hIHUpTVHei-tg4UHqUdxDWzXIOOqxwbier3Lw"
+            />
+            <div
+              class="absolute top-4 left-4 bg-tertiary-fixed text-on-tertiary-fixed px-3 py-1 rounded-full font-label-sm text-label-sm"
+            >
+              Premium
+            </div>
+          </div>
+          <div class="p-6 flex flex-col flex-grow justify-between">
+            <div>
+              <h2 class="font-headline-md text-headline-md text-primary mb-3">
+                Pengalaman Glamping
+              </h2>
+              <p class="font-body-md text-body-md text-on-surface-variant mb-4">
+                Pesona camping tanpa mengorbankan kenyamanan. Nikmati tempat
+                tidur empuk, listrik, dan fasilitas pribadi.
+              </p>
+              <!-- Info strip -->
+              <div class="flex flex-wrap gap-3 mb-4 text-xs text-on-surface-variant">
+                <span class="flex items-center gap-1">
+                  <span class="material-symbols-outlined text-secondary text-[16px]">schedule</span>
+                  Check-in 13.00
+                </span>
+                <span class="flex items-center gap-1">
+                  <span class="material-symbols-outlined text-secondary text-[16px]">group</span>
+                  2-4 org
+                </span>
+                <span class="flex items-center gap-1">
+                  <span class="material-symbols-outlined text-secondary text-[16px]">stars</span>
+                  Premium
+                </span>
+              </div>
+              <!-- Features -->
+              <ul class="space-y-2 mb-5">
+                <li class="flex items-start gap-2 text-sm text-on-surface-variant">
+                  <span class="material-symbols-outlined text-secondary text-[18px] mt-0.5">check_circle</span>
+                  Kasur springbed + bantal empuk
+                </li>
+                <li class="flex items-start gap-2 text-sm text-on-surface-variant">
+                  <span class="material-symbols-outlined text-secondary text-[18px] mt-0.5">check_circle</span>
+                  Kamar mandi pribadi + air hangat
+                </li>
+                <li class="flex items-start gap-2 text-sm text-on-surface-variant">
+                  <span class="material-symbols-outlined text-secondary text-[18px] mt-0.5">check_circle</span>
+                  Listrik 24 jam + WiFi
+                </li>
+              </ul>
+              <div
+                class="flex items-center gap-2 mb-6 text-on-surface-variant"
+              >
+                <span class="material-symbols-outlined text-secondary text-sm"
+                  >payments</span
+                >
+                <span class="font-label-lg text-label-lg"
+                  >Mulai Rp 350.000 / malam</span
+                >
+              </div>
+            </div>
+            <button
+              onclick="openModal('glamping')"
+              class="border-2 border-secondary text-secondary font-label-lg text-label-lg px-6 py-2 rounded-lg font-bold w-full hover:bg-secondary-fixed transition-colors cursor-pointer"
+            >
+              Selengkapnya
+            </button>
+          </div>
+        </article>
+
+        <!-- Trekking Card (6 cols) -->
+        <article
+          class="col-span-1 md:col-span-6 bg-surface-container-lowest rounded-xl border border-border-subtle overflow-hidden activity-card-hover flex flex-col"
+        >
+          <div class="w-full h-56 bg-surface-container relative">
+            <img
+              alt="Trekking"
+              class="w-full h-full object-cover"
+              src="https://lh3.googleusercontent.com/aida/AP1WRLvkVWrM9whkemwBm1cLMTvr1QVf7GqoeGhdSzD40En86DFVtkuCErjnJ4Z1Ht7fOJVE2gY3rcMKjGWZXeejtlz9QXKbRhAXJlIHgKy8MT7nEsaMyNo1zCekaObP3o8-WhHkFvwpqV04xAsscqODNOCGfs8LTz9-xYwInB6EwST9wQbWxY37z-1By_ncNVqEhlL3Dek6Bq2FSuydi6s1a_GqsJ9DwMPzTD76FVwdUzq-fdv8dXhJGlct"
+            />
+            <div
+              class="absolute top-4 left-4 bg-secondary-fixed text-primary px-3 py-1 rounded-full font-label-sm text-label-sm"
+            >
+              Petualangan
+            </div>
+          </div>
+          <div class="p-6 flex flex-col flex-grow justify-between">
+            <div>
+              <h2 class="font-headline-md text-headline-md text-primary mb-3">
+                Trekking Hutan Pinus
+              </h2>
+              <p class="font-body-md text-body-md text-on-surface-variant mb-4">
+                Jalur berpemandu melalui hutan pinus yang indah. Pilih dari
+                jalan-jalan ramah pemula hingga pendakian menantang dengan
+                pemandangan yang menakjubkan.
+              </p>
+              <!-- Info strip -->
+              <div class="flex flex-wrap gap-3 mb-4 text-xs text-on-surface-variant">
+                <span class="flex items-center gap-1">
+                  <span class="material-symbols-outlined text-secondary text-[16px]">schedule</span>
+                  1-3 jam
+                </span>
+                <span class="flex items-center gap-1">
+                  <span class="material-symbols-outlined text-secondary text-[16px]">signal_cellular_alt</span>
+                  Mudah - Menengah
+                </span>
+                <span class="flex items-center gap-1">
+                  <span class="material-symbols-outlined text-secondary text-[16px]">group</span>
+                  Maks 15 org
+                </span>
+              </div>
+              <!-- Features -->
+              <ul class="space-y-2 mb-5">
+                <li class="flex items-start gap-2 text-sm text-on-surface-variant">
+                  <span class="material-symbols-outlined text-secondary text-[18px] mt-0.5">check_circle</span>
+                  Pemandu lokal berpengalaman
+                </li>
+                <li class="flex items-start gap-2 text-sm text-on-surface-variant">
+                  <span class="material-symbols-outlined text-secondary text-[18px] mt-0.5">check_circle</span>
+                  3 jalur dengan tingkat kesulitan berbeda
+                </li>
+                <li class="flex items-start gap-2 text-sm text-on-surface-variant">
+                  <span class="material-symbols-outlined text-secondary text-[18px] mt-0.5">check_circle</span>
+                  Spot foto instagramable
+                </li>
+              </ul>
+              <div
+                class="flex items-center gap-2 mb-6 text-on-surface-variant"
+              >
+                <span class="material-symbols-outlined text-secondary text-sm"
+                  >payments</span
+                >
+                <span class="font-label-lg text-label-lg"
+                  >Mulai Rp 50.000 / orang</span
+                >
+              </div>
+            </div>
+            <button
+              onclick="openModal('trekking')"
+              class="border-2 border-secondary text-secondary font-label-lg text-label-lg px-6 py-2 rounded-lg font-bold w-full hover:bg-secondary-fixed transition-colors cursor-pointer"
+            >
+              Selengkapnya
+            </button>
+          </div>
+        </article>
+
+        <!-- Outbound Card (6 cols) -->
+        <article
+          class="col-span-1 md:col-span-6 bg-surface-container-lowest rounded-xl border border-border-subtle overflow-hidden activity-card-hover flex flex-col"
+        >
+          <div class="w-full h-56 bg-surface-container relative">
+            <img
+              alt="Outbound"
+              class="w-full h-full object-cover"
+              src="https://lh3.googleusercontent.com/aida/AP1WRLtXtJ3TjjOL6EcE3NFMYlf8QhY1bHI3bN_PEoWphMIpRLtM-a1Nbj0roBdr47DXdxw5jcoshR8xFZIhDCKstW2cdXkXCN7V4iJU2pWdWYP6ouhQLbOTLUHImZP0RUMskOtZETaMUZOxD9txQ9ZISX8gTpn7jh9T9Rc5ZWd4vuysXzQ-xhfTBgpHSEogGc4nxWKuAUSXe8vQuQ10Mv4-PQJNwbE2sBRLh2wTPxJYVetdn2DiS3rfvaBNZw"
+            />
+            <div
+              class="absolute top-4 left-4 bg-primary-fixed text-on-primary-fixed px-3 py-1 rounded-full font-label-sm text-label-sm"
+            >
+              Korporat
+            </div>
+          </div>
+          <div class="p-6 flex flex-col flex-grow justify-between">
+            <div>
+              <h2 class="font-headline-md text-headline-md text-primary mb-3">
+                Outbound Perusahaan
+              </h2>
+              <p class="font-body-md text-body-md text-on-surface-variant mb-4">
+                Program team-building yang disesuaikan untuk mendorong
+                kolaborasi, komunikasi, dan kepemimpinan di lingkungan luar
+                ruangan.
+              </p>
+              <!-- Info strip -->
+              <div class="flex flex-wrap gap-3 mb-4 text-xs text-on-surface-variant">
+                <span class="flex items-center gap-1">
+                  <span class="material-symbols-outlined text-secondary text-[16px]">schedule</span>
+                  Half day / Full day
+                </span>
+                <span class="flex items-center gap-1">
+                  <span class="material-symbols-outlined text-secondary text-[16px]">group</span>
+                  10-50 peserta
+                </span>
+                <span class="flex items-center gap-1">
+                  <span class="material-symbols-outlined text-secondary text-[16px]">badge</span>
+                  Bersertifikat
+                </span>
+              </div>
+              <!-- Features -->
+              <ul class="space-y-2 mb-5">
+                <li class="flex items-start gap-2 text-sm text-on-surface-variant">
+                  <span class="material-symbols-outlined text-secondary text-[18px] mt-0.5">check_circle</span>
+                  Instruktur profesional bersertifikat
+                </li>
+                <li class="flex items-start gap-2 text-sm text-on-surface-variant">
+                  <span class="material-symbols-outlined text-secondary text-[18px] mt-0.5">check_circle</span>
+                  Program custom sesuai kebutuhan tim
+                </li>
+                <li class="flex items-start gap-2 text-sm text-on-surface-variant">
+                  <span class="material-symbols-outlined text-secondary text-[18px] mt-0.5">check_circle</span>
+                  Dokumentasi foto + video
+                </li>
+              </ul>
+              <div
+                class="flex items-center gap-2 mb-6 text-on-surface-variant"
+              >
+                <span class="material-symbols-outlined text-secondary text-sm"
+                  >payments</span
+                >
+                <span class="font-label-lg text-label-lg"
+                  >Harga Kustom</span
+                >
+              </div>
+            </div>
+            <button
+              onclick="openModal('outbound')"
+              class="border-2 border-secondary text-secondary font-label-lg text-label-lg px-6 py-2 rounded-lg font-bold w-full hover:bg-secondary-fixed transition-colors cursor-pointer"
+            >
+              Selengkapnya
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- MODALS                                                       -->
+    <!-- ============================================================ -->
+
+    <!-- Modal: Camping Klasik -->
+    <div id="modal-camping" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4 modal-overlay" onclick="if(event.target===this)closeModal('camping')">
+      <div class="bg-surface-container-lowest rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl modal-content">
+        <div class="sticky top-0 bg-surface-container-lowest/95 backdrop-blur flex items-center justify-between px-6 py-4 border-b border-border-subtle z-10">
+          <span class="font-label-lg text-label-lg text-primary font-bold">Camping Klasik</span>
+          <button onclick="closeModal('camping')" class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer p-1">
+            <span class="material-symbols-outlined text-2xl">close</span>
+          </button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-0.5">
+          <img
+            alt="Camping Klasik"
+            class="w-full h-56 object-cover"
+            src="https://lh3.googleusercontent.com/aida/AP1WRLsRixveQtlTkmasSB_BJVNhnHbg8sMNG0biz0WIyHFZ4msqPmflenSyuw4gzUjbFt4pL_RMvDaYRjPas95fFOyEgfvOr-oKD3QHa_HnYQBIPH0cNHKx4tilhIPI-yrc2winJF4-ZkGNt9r2t7eNPFwumdff_u_4bW3jrHwgHG941zFIUIbN66w18L1VYf-k4KtFmx2mDMW2DXkwTQjGy92-NoFNbF90bQzoeitHN6zwGnnv5gh_r_q_Zg"
+          />
+          <img
+            alt="Suasana camping malam hari"
+            class="w-full h-56 object-cover"
+            src="https://lh3.googleusercontent.com/aida/AP1WRLv_OuxJPUOrM77Kpm9LWhMIzYKpiLn5yEZShSY6N0QS82QrsaN7KNRx7MsQin3DyOA61GTmcjSJyj3dzfDMnXCr4eykEPgJfLfQc4ZbGhdhrNNrvH-I2QNDeC6-FP3-9dypcGbmZxXKebOX107Fmb8QlwYF9Tm0mg-VZUfFoh-yeK7gFDP0G0E84uv7HHP8551GnhVLOZrbl8EsXNLw6saYXj4zKkTV0GH9DHIUOw8R3CiWt6_ye8ReaQ"
+          />
+        </div>
+        <div class="p-6 md:p-8 space-y-6">
+          <div>
+            <span class="inline-block bg-secondary-fixed text-primary px-3 py-1 rounded-full font-label-sm text-label-sm mb-3">Alam</span>
+            <h3 class="font-headline-lg text-headline-lg text-primary mb-3">Tentang Aktivitas</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant mb-3">
+              Nikmati pengalaman berkemah klasik di tengah hutan pinus Gunung Pancar yang asri. Area perkemahan kami dirancang untuk memberikan kenyamanan maksimal sambil tetap mempertahankan sensasi alam terbuka. Dengan udara sejuk khas pegunungan dan pemandangan pohon pinus yang menjulang, setiap momen camping akan terasa istimewa.
+            </p>
+            <p class="font-body-md text-body-md text-on-surface-variant mb-3">
+              Kami menyediakan area camping yang luas dan aman, cocok untuk keluarga, pasangan, maupun kelompok teman. Lokasi camping berada di zona yang telah dipersiapkan khusus dengan permukaan tanah yang rata dan drainase yang baik, sehingga nyaman digunakan dalam berbagai kondisi cuaca.
+            </p>
+            <p class="font-body-md text-body-md text-on-surface-variant">
+              Malam hari, nikmati api unggun bersama sambil menikmati langit cerah penuh bintang. Suara jangkrik dan hembusan angin di antara pohon pinus akan menemani istirahat Anda. Pengalaman camping tak terlupakan menanti!
+            </p>
+          </div>
+          <div>
+            <h4 class="font-headline-md text-[18px] text-primary mb-3 flex items-center gap-2">
+              <span class="material-symbols-outlined text-secondary">inventory_2</span> Fasilitas
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div class="flex items-center gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>Tenda kapasitas 2-6 orang</div>
+              <div class="flex items-center gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>Matras + sleeping bag</div>
+              <div class="flex items-center gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>Area parkir dekat lokasi</div>
+              <div class="flex items-center gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>Toilet & mushola umum</div>
+              <div class="flex items-center gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>Area api unggun</div>
+              <div class="flex items-center gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>Air bersih & listrik</div>
+            </div>
+          </div>
+          <div>
+            <h4 class="font-headline-md text-[18px] text-primary mb-3 flex items-center gap-2">
+              <span class="material-symbols-outlined text-secondary">timeline</span> Itinerary
+            </h4>
+            <div class="space-y-3">
+              <div class="flex gap-3">
+                <div class="flex flex-col items-center"><div class="w-3 h-3 rounded-full bg-secondary"></div><div class="w-0.5 h-full bg-border-subtle min-h-[24px]"></div></div>
+                <div><p class="font-label-lg text-label-lg text-primary">14.00 - Check-in</p><p class="text-sm text-on-surface-variant">Datang dan siapkan tenda</p></div>
+              </div>
+              <div class="flex gap-3">
+                <div class="flex flex-col items-center"><div class="w-3 h-3 rounded-full bg-secondary"></div><div class="w-0.5 h-full bg-border-subtle min-h-[24px]"></div></div>
+                <div><p class="font-label-lg text-label-lg text-primary">18.00 - Api Unggun</p><p class="text-sm text-on-surface-variant">Bersantai sambil menikmati api unggun malam</p></div>
+              </div>
+              <div class="flex gap-3">
+                <div class="flex flex-col items-center"><div class="w-3 h-3 rounded-full bg-secondary"></div><div class="w-0.5 h-full bg-border-subtle min-h-[24px]"></div></div>
+                <div><p class="font-label-lg text-label-lg text-primary">07.00 - Sarapan</p><p class="text-sm text-on-surface-variant">Nikmati sarapan pagi dengan pemandangan hutan</p></div>
+              </div>
+              <div class="flex gap-3">
+                <div class="flex flex-col items-center"><div class="w-3 h-3 rounded-full bg-secondary"></div><div></div></div>
+                <div><p class="font-label-lg text-label-lg text-primary">10.00 - Check-out</p><p class="text-sm text-on-surface-variant">Kemas tenda dan bersiap pulang</p></div>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 py-4 border-t border-border-subtle">
+            <span class="material-symbols-outlined text-secondary">payments</span>
+            <span class="font-headline-md text-headline-md text-primary font-bold">Mulai Rp 100.000 / malam</span>
+          </div>
+          <a
+            href="https://wa.me/6283853359389?text=Halo%20saya%20tertarik%20dengan%20Camping%20Klasik%20di%20Gunung%20Pancar.%20Mohon%20info%20lebih%20lanjut."
+            target="_blank"
+            class="flex items-center justify-center gap-2 bg-secondary text-on-secondary font-label-lg text-label-lg px-6 py-4 rounded-xl font-bold hover:opacity-90 transition-all w-full"
+          >
+            <span class="material-symbols-outlined">chat</span>
+            Pesan via WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Pengalaman Glamping -->
+    <div id="modal-glamping" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4 modal-overlay" onclick="if(event.target===this)closeModal('glamping')">
+      <div class="bg-surface-container-lowest rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl modal-content">
+        <div class="sticky top-0 bg-surface-container-lowest/95 backdrop-blur flex items-center justify-between px-6 py-4 border-b border-border-subtle z-10">
+          <span class="font-label-lg text-label-lg text-primary font-bold">Pengalaman Glamping</span>
+          <button onclick="closeModal('glamping')" class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer p-1">
+            <span class="material-symbols-outlined text-2xl">close</span>
+          </button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-0.5">
+          <img
+            alt="Glamping"
+            class="w-full h-56 object-cover"
+            src="https://lh3.googleusercontent.com/aida/AP1WRLtIUYCgzk2rA_1RNMkMXS4aFRliA1OB_ek6gd9R1lb_T-44gDaCsdPNxhY5R68K5-UuJiMLE1VN3lGaI77Zf8jyZQHNPAO2cVQe0xa0Tu1Uz8juCk-kwN-qrN9ODfyJyDdDqK5nLkKCl_fWyW6We-5wQ-dd3EOwzgjAiq0vids32YIG6sqNpsHa59xtIdAy3cozT4Yja-EL694yheH00hIHUpTVHei-tg4UHqUdxDWzXIOOqxwbier3Lw"
+          />
+          <img
+            alt="Interior glamping"
+            class="w-full h-56 object-cover"
+            src="https://lh3.googleusercontent.com/aida/AP1WRLv_OuxJPUOrM77Kpm9LWhMIzYKpiLn5yEZShSY6N0QS82QrsaN7KNRx7MsQin3DyOA61GTmcjSJyj3dzfDMnXCr4eykEPgJfLfQc4ZbGhdhrNNrvH-I2QNDeC6-FP3-9dypcGbmZxXKebOX107Fmb8QlwYF9Tm0mg-VZUfFoh-yeK7gFDP0G0E84uv7HHP8551GnhVLOZrbl8EsXNLw6saYXj4zKkTV0GH9DHIUOw8R3CiWt6_ye8ReaQ"
+          />
+        </div>
+        <div class="p-6 md:p-8 space-y-6">
+          <div>
+            <span class="inline-block bg-tertiary-fixed text-on-tertiary-fixed px-3 py-1 rounded-full font-label-sm text-label-sm mb-3">Premium</span>
+            <h3 class="font-headline-lg text-headline-lg text-primary mb-3">Tentang Aktivitas</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant mb-3">
+              Glamping adalah jawaban bagi Anda yang ingin menikmati keindahan alam tanpa harus mengorbankan kenyamanan. Kami menyediakan tenda glamping premium yang sudah dilengkapi dengan berbagai fasilitas modern, sehingga Anda cukup datang dan menikmati pengalaman menginap di alam terbuka yang mewah.
+            </p>
+            <p class="font-body-md text-body-md text-on-surface-variant mb-3">
+              Setiap tenda glamping dilengkapi dengan kasur springbed nyaman, sprei bersih, bantal empuk, serta penerangan dan stop kontak listrik. Beberapa unit juga dilengkapi dengan kamar mandi pribadi dengan air hangat, memberikan pengalaman menginap yang setara dengan hotel berbintang.
+            </p>
+            <p class="font-body-md text-body-md text-on-surface-variant">
+              Cocok untuk pasangan yang ingin liburan romantis, keluarga dengan anak kecil, atau siapa pun yang ingin merasakan camping tanpa repot mendirikan tenda. Nikmati kopi pagi di teras tenda pribadi sambil mendengar kicauan burung dan pepohonan pinus yang menari ditiup angin.
+            </p>
+          </div>
+          <div>
+            <h4 class="font-headline-md text-[18px] text-primary mb-3 flex items-center gap-2">
+              <span class="material-symbols-outlined text-secondary">inventory_2</span> Fasilitas
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div class="flex items-center gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>Kasur springbed + bantal empuk</div>
+              <div class="flex items-center gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>Kamar mandi pribadi + air hangat</div>
+              <div class="flex items-center gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>Listrik 24 jam + stop kontak</div>
+              <div class="flex items-center gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>WiFi gratis</div>
+              <div class="flex items-center gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>Area duduk & teras pribadi</div>
+              <div class="flex items-center gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>Sarapan & kopi/teh tersedia</div>
+            </div>
+          </div>
+          <div>
+            <h4 class="font-headline-md text-[18px] text-primary mb-3 flex items-center gap-2">
+              <span class="material-symbols-outlined text-secondary">timeline</span> Itinerary
+            </h4>
+            <div class="space-y-3">
+              <div class="flex gap-3">
+                <div class="flex flex-col items-center"><div class="w-3 h-3 rounded-full bg-secondary"></div><div class="w-0.5 h-full bg-border-subtle min-h-[24px]"></div></div>
+                <div><p class="font-label-lg text-label-lg text-primary">13.00 - Check-in</p><p class="text-sm text-on-surface-variant">Datang dan nikmati sambutan minuman segar</p></div>
+              </div>
+              <div class="flex gap-3">
+                <div class="flex flex-col items-center"><div class="w-3 h-3 rounded-full bg-secondary"></div><div class="w-0.5 h-full bg-border-subtle min-h-[24px]"></div></div>
+                <div><p class="font-label-lg text-label-lg text-primary">19.00 - Makan Malam</p><p class="text-sm text-on-surface-variant">Hidangan spesial di area glamping</p></div>
+              </div>
+              <div class="flex gap-3">
+                <div class="flex flex-col items-center"><div class="w-3 h-3 rounded-full bg-secondary"></div><div class="w-0.5 h-full bg-border-subtle min-h-[24px]"></div></div>
+                <div><p class="font-label-lg text-label-lg text-primary">07.30 - Sarapan</p><p class="text-sm text-on-surface-variant">Sarapan pagi di teras tenda pribadi</p></div>
+              </div>
+              <div class="flex gap-3">
+                <div class="flex flex-col items-center"><div class="w-3 h-3 rounded-full bg-secondary"></div><div></div></div>
+                <div><p class="font-label-lg text-label-lg text-primary">11.00 - Check-out</p><p class="text-sm text-on-surface-variant">Bersiap pulang dengan kenangan indah</p></div>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 py-4 border-t border-border-subtle">
+            <span class="material-symbols-outlined text-secondary">payments</span>
+            <span class="font-headline-md text-headline-md text-primary font-bold">Mulai Rp 350.000 / malam</span>
+          </div>
+          <a
+            href="https://wa.me/6283853359389?text=Halo%20saya%20tertarik%20dengan%20Pengalaman%20Glamping%20di%20Gunung%20Pancar.%20Mohon%20info%20lebih%20lanjut."
+            target="_blank"
+            class="flex items-center justify-center gap-2 bg-secondary text-on-secondary font-label-lg text-label-lg px-6 py-4 rounded-xl font-bold hover:opacity-90 transition-all w-full"
+          >
+            <span class="material-symbols-outlined">chat</span>
+            Pesan via WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Trekking Hutan Pinus -->
+    <div id="modal-trekking" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4 modal-overlay" onclick="if(event.target===this)closeModal('trekking')">
+      <div class="bg-surface-container-lowest rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl modal-content">
+        <div class="sticky top-0 bg-surface-container-lowest/95 backdrop-blur flex items-center justify-between px-6 py-4 border-b border-border-subtle z-10">
+          <span class="font-label-lg text-label-lg text-primary font-bold">Trekking Hutan Pinus</span>
+          <button onclick="closeModal('trekking')" class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer p-1">
+            <span class="material-symbols-outlined text-2xl">close</span>
+          </button>
+        </div>
+        <div class="w-full">
+          <img
+            alt="Trekking Hutan Pinus"
+            class="w-full h-64 object-cover"
+            src="https://lh3.googleusercontent.com/aida/AP1WRLvkVWrM9whkemwBm1cLMTvr1QVf7GqoeGhdSzD40En86DFVtkuCErjnJ4Z1Ht7fOJVE2gY3rcMKjGWZXeejtlz9QXKbRhAXJlIHgKy8MT7nEsaMyNo1zCekaObP3o8-WhHkFvwpqV04xAsscqODNOCGfs8LTz9-xYwInB6EwST9wQbWxY37z-1By_ncNVqEhlL3Dek6Bq2FSuydi6s1a_GqsJ9DwMPzTD76FVwdUzq-fdv8dXhJGlct"
+          />
+        </div>
+        <div class="p-6 md:p-8 space-y-6">
+          <div>
+            <span class="inline-block bg-secondary-fixed text-primary px-3 py-1 rounded-full font-label-sm text-label-sm mb-3">Petualangan</span>
+            <h3 class="font-headline-lg text-headline-lg text-primary mb-3">Tentang Aktivitas</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant mb-3">
+              Jelajahi keindahan hutan pinus Gunung Pancar melalui jalur trekking yang telah kami siapkan. Dengan pemandu lokal yang berpengalaman, Anda akan diajak menyusuri jalan setapak di antara pepohonan pinus yang rimbun, menikmati udara segar pegunungan, dan menemukan berbagai spot menarik yang tersembunyi di dalam hutan.
+            </p>
+            <p class="font-body-md text-body-md text-on-surface-variant mb-3">
+              Kami menyediakan tiga jalur dengan tingkat kesulitan yang berbeda: jalur pemula (1 jam) yang cocok untuk keluarga dan anak-anak, jalur menengah (2 jam) untuk pendaki rekreasi, serta jalur lanjutan (3 jam) bagi Anda yang mencari tantangan lebih dengan medan yang bervariasi.
+            </p>
+            <p class="font-body-md text-body-md text-on-surface-variant">
+              Sepanjang perjalanan, pemandu akan menceritakan berbagai informasi menarik tentang flora dan fauna setempat, serta sejarah kawasan Gunung Pancar. Jangan lupa membawa kamera karena banyak spot foto instagramable yang sayang untuk dilewatkan!
+            </p>
+          </div>
+          <div>
+            <h4 class="font-headline-md text-[18px] text-primary mb-3 flex items-center gap-2">
+              <span class="material-symbols-outlined text-secondary">inventory_2</span> Fasilitas
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div class="flex items-center gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>Pemandu lokal berpengalaman</div>
+              <div class="flex items-center gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>3 pilihan jalur trekking</div>
+              <div class="flex items-center gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>Asuransi keselamatan</div>
+              <div class="flex items-center gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>Tongkat trekking tersedia</div>
+              <div class="flex items-center gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>Area istirahat & spot foto</div>
+              <div class="flex items-center gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>Air mineral gratis</div>
+            </div>
+          </div>
+          <div>
+            <h4 class="font-headline-md text-[18px] text-primary mb-3 flex items-center gap-2">
+              <span class="material-symbols-outlined text-secondary">timeline</span> Pilihan Jalur
+            </h4>
+            <div class="space-y-3">
+              <div class="flex gap-3">
+                <div class="flex flex-col items-center"><div class="w-3 h-3 rounded-full bg-secondary"></div><div class="w-0.5 h-full bg-border-subtle min-h-[24px]"></div></div>
+                <div><p class="font-label-lg text-label-lg text-primary">Jalur Pemula</p><p class="text-sm text-on-surface-variant">Durasi 1 jam | Medan datar | Cocok untuk keluarga & anak-anak</p></div>
+              </div>
+              <div class="flex gap-3">
+                <div class="flex flex-col items-center"><div class="w-3 h-3 rounded-full bg-secondary"></div><div class="w-0.5 h-full bg-border-subtle min-h-[24px]"></div></div>
+                <div><p class="font-label-lg text-label-lg text-primary">Jalur Menengah</p><p class="text-sm text-on-surface-variant">Durasi 2 jam | Medan berbukit | Cocok untuk pendaki rekreasi</p></div>
+              </div>
+              <div class="flex gap-3">
+                <div class="flex flex-col items-center"><div class="w-3 h-3 rounded-full bg-secondary"></div><div></div></div>
+                <div><p class="font-label-lg text-label-lg text-primary">Jalur Lanjutan</p><p class="text-sm text-on-surface-variant">Durasi 3 jam | Medan menantang | Pemandangan puncak terbaik</p></div>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 py-4 border-t border-border-subtle">
+            <span class="material-symbols-outlined text-secondary">payments</span>
+            <span class="font-headline-md text-headline-md text-primary font-bold">Mulai Rp 50.000 / orang</span>
+          </div>
+          <a
+            href="https://wa.me/6283853359389?text=Halo%20saya%20tertarik%20dengan%20Trekking%20Hutan%20Pinus%20di%20Gunung%20Pancar.%20Mohon%20info%20lebih%20lanjut."
+            target="_blank"
+            class="flex items-center justify-center gap-2 bg-secondary text-on-secondary font-label-lg text-label-lg px-6 py-4 rounded-xl font-bold hover:opacity-90 transition-all w-full"
+          >
+            <span class="material-symbols-outlined">chat</span>
+            Pesan via WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Outbound Perusahaan -->
+    <div id="modal-outbound" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4 modal-overlay" onclick="if(event.target===this)closeModal('outbound')">
+      <div class="bg-surface-container-lowest rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl modal-content">
+        <div class="sticky top-0 bg-surface-container-lowest/95 backdrop-blur flex items-center justify-between px-6 py-4 border-b border-border-subtle z-10">
+          <span class="font-label-lg text-label-lg text-primary font-bold">Outbound Perusahaan</span>
+          <button onclick="closeModal('outbound')" class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer p-1">
+            <span class="material-symbols-outlined text-2xl">close</span>
+          </button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-0.5">
+          <img
+            alt="Outbound Perusahaan"
+            class="w-full h-56 object-cover"
+            src="https://lh3.googleusercontent.com/aida/AP1WRLtXtJ3TjjOL6EcE3NFMYlf8QhY1bHI3bN_PEoWphMIpRLtM-a1Nbj0roBdr47DXdxw5jcoshR8xFZIhDCKstW2cdXkXCN7V4iJU2pWdWYP6ouhQLbOTLUHImZP0RUMskOtZETaMUZOxD9txQ9ZISX8gTpn7jh9T9Rc5ZWd4vuysXzQ-xhfTBgpHSEogGc4nxWKuAUSXe8vQuQ10Mv4-PQJNwbE2sBRLh2wTPxJYVetdn2DiS3rfvaBNZw"
+          />
+          <img
+            alt="Team building"
+            class="w-full h-56 object-cover"
+            src="https://lh3.googleusercontent.com/aida/AP1WRLvKcoWo-5HoNBDi9L-y350DhpmAZP9U8W0JpwKDNi7N-R7HfBCmrkTmNI3p7Lb4p_mHa_QtHGNgB-03K_sAfC8Hqs9EHgKwjG7j2eWIg_X-nYbFtwMNivoCk5SfZ6dw86k96wLLUF50m1RFLyK74IufFr62kDbtW-cbdmQuoWqSaxhKKUrNFugDZrEhwHAtWvKdJpg5orUJCvhkduvUojJMYJ_4ZmSOHWRka1Yz5Rp1XaA6oTpgyHSvog"
+          />
+        </div>
+        <div class="p-6 md:p-8 space-y-6">
+          <div>
+            <span class="inline-block bg-primary-fixed text-on-primary-fixed px-3 py-1 rounded-full font-label-sm text-label-sm mb-3">Korporat</span>
+            <h3 class="font-headline-lg text-headline-lg text-primary mb-3">Tentang Aktivitas</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant mb-3">
+              Tingkatkan semangat tim perusahaan Anda melalui program outbound yang dirancang khusus di tengah keindahan hutan pinus Gunung Pancar. Program kami menggabungkan petualangan alam dengan aktivitas team-building yang efektif untuk memperkuat kerjasama, komunikasi, dan kepemimpinan dalam tim.
+            </p>
+            <p class="font-body-md text-body-md text-on-surface-variant mb-3">
+              Setiap program dirancang secara custom sesuai dengan kebutuhan dan tujuan perusahaan Anda, mulai dari sesi ice-breaking, problem-solving games, flying fox, high ropes, hingga aktivitas kolaboratif lainnya. Instruktur profesional dan bersertifikat akan memandu setiap sesi dengan pendekatan yang menyenangkan namun tetap terstruktur.
+            </p>
+            <p class="font-body-md text-body-md text-on-surface-variant">
+              Tersedia paket half day (4 jam) dan full day (8 jam) dengan kapasitas 10 hingga 50 peserta. Kami juga menyediakan fasilitas ruang meeting, konsumsi, dan dokumentasi lengkap foto serta video. Ciptakan pengalaman team-building yang berbeda dan berkesan untuk tim Anda!
+            </p>
+          </div>
+          <div>
+            <h4 class="font-headline-md text-[18px] text-primary mb-3 flex items-center gap-2">
+              <span class="material-symbols-outlined text-secondary">inventory_2</span> Fasilitas
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div class="flex items-center gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>Instruktur profesional bersertifikat</div>
+              <div class="flex items-center gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>Program custom sesuai kebutuhan</div>
+              <div class="flex items-center gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>Dokumentasi foto + video</div>
+              <div class="flex items-center gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>Sertifikat peserta</div>
+              <div class="flex items-center gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>Konsumsi & ruang meeting</div>
+              <div class="flex items-center gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>Perlengkapan outbound lengkap</div>
+            </div>
+          </div>
+          <div>
+            <h4 class="font-headline-md text-[18px] text-primary mb-3 flex items-center gap-2">
+              <span class="material-symbols-outlined text-secondary">timeline</span> Pilihan Paket
+            </h4>
+            <div class="space-y-3">
+              <div class="flex gap-3">
+                <div class="flex flex-col items-center"><div class="w-3 h-3 rounded-full bg-secondary"></div><div class="w-0.5 h-full bg-border-subtle min-h-[24px]"></div></div>
+                <div><p class="font-label-lg text-label-lg text-primary">Paket Half Day</p><p class="text-sm text-on-surface-variant">Durasi 4 jam | 3-4 aktivitas team-building | Cocok untuk jadwal padat</p></div>
+              </div>
+              <div class="flex gap-3">
+                <div class="flex flex-col items-center"><div class="w-3 h-3 rounded-full bg-secondary"></div><div></div></div>
+                <div><p class="font-label-lg text-label-lg text-primary">Paket Full Day</p><p class="text-sm text-on-surface-variant">Durasi 8 jam | 5-7 aktivitas + makan siang | Pengalaman maksimal</p></div>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 py-4 border-t border-border-subtle">
+            <span class="material-symbols-outlined text-secondary">payments</span>
+            <span class="font-headline-md text-headline-md text-primary font-bold">Harga Kustom</span>
+          </div>
+          <a
+            href="https://wa.me/6283853359389?text=Halo%20saya%20ingin%20konsultasi%20program%20Outbound%20Perusahaan%20di%20Gunung%20Pancar.%20Mohon%20info%20lebih%20lanjut."
+            target="_blank"
+            class="flex items-center justify-center gap-2 bg-secondary text-on-secondary font-label-lg text-label-lg px-6 py-4 rounded-xl font-bold hover:opacity-90 transition-all w-full"
+          >
+            <span class="material-symbols-outlined">chat</span>
+            Konsultasi via WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ============================================================ -->
+  <!-- FOOTER                                                        -->
+  <!-- ============================================================ -->
+  <footer class="bg-primary text-on-primary w-full">
+    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-16">
+      <div
+        class="grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-surface-tint pb-12 mb-8"
+      >
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-3 mb-6">
+            <img
+              alt="Logo Cibuluhland"
+              class="h-10 w-10 object-contain brightness-0 invert"
+              src="https://www.adventuraja.com/_nuxt/img/logo-adventuraja.e56723f.png"
+            />
+            <span
+              class="font-headline-lg text-headline-lg font-bold text-on-primary"
+              >Cibuluhland</span
+            >
+          </div>
+          <p
+            class="font-body-md text-body-md text-on-primary-container max-w-[400px]"
+          >
+            Tempat pelarian alami Anda di Sentul, Bogor. Menyediakan
+            pengalaman luar ruangan premium, perkemahan, dan ruang acara di
+            tengah hutan pinus.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-headline-md text-[18px] mb-4">Tautan Cepat</h4>
+          <ul class="space-y-3 font-body-md text-body-md text-on-primary-container">
+            <li>
+              <a
+                class="hover:text-secondary-container transition-colors"
+                href="about.html"
+                >Tentang Kami</a
+              >
+            </li>
+            <li>
+              <a
+                class="hover:text-secondary-container transition-colors"
+                href="activities.html"
+                >Aktivitas</a
+              >
+            </li>
+            <li>
+              <a
+                class="hover:text-secondary-container transition-colors"
+                href="facilities.html"
+                >Fasilitas</a
+              >
+            </li>
+            <li>
+              <a
+                class="hover:text-secondary-container transition-colors"
+                href="gallery.html"
+                >Galeri</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-headline-md text-[18px] mb-4">Kontak</h4>
+          <ul class="space-y-3 font-body-md text-body-md text-on-primary-container">
+            <li class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[20px]"
+                >location_on</span
+              >
+              <span>Sentul, Babakan Madang, Bogor</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[20px]">chat</span>
+              <span>WA: +62 838 5335 9389</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+        <p class="font-body-md text-body-md text-on-primary-container text-sm">
+          &copy; 2024 Taman Wisata Alam Gunung Pancar. Hak cipta dilindungi.
+        </p>
+        <div class="flex gap-6 font-body-md text-body-md text-sm">
+          <a
+            class="text-on-primary-container hover:text-secondary-container transition-colors"
+            href="#"
+            >Kebijakan Privasi</a
+          >
+          <a
+            class="text-on-primary-container hover:text-secondary-container transition-colors"
+            href="#"
+            >Ketentuan Layanan</a
+          >
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================ -->
+  <!-- MODAL & MOBILE MENU TOGGLE SCRIPTS                          -->
+  <!-- ============================================================ -->
+  <script>
+    function openModal(id) {
+      var modal = document.getElementById("modal-" + id);
+      if (!modal) return;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.classList.add("overflow-hidden");
+    }
+    function closeModal(id) {
+      var modal = document.getElementById("modal-" + id);
+      if (!modal) return;
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.classList.remove("overflow-hidden");
+    }
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        var openModals = document.querySelectorAll(".fixed.inset-0.z-\\[100\\]:not(.hidden)");
+        openModals.forEach(function (m) {
+          m.classList.add("hidden");
+          m.classList.remove("flex");
+          document.body.classList.remove("overflow-hidden");
+        });
+      }
+    });
+  </script>
+  <script>
+    (function () {
+      var toggle = document.getElementById("menu-toggle");
+      var menu = document.getElementById("mobile-menu");
+      var icon = document.getElementById("menu-icon");
+
+      if (!toggle || !menu || !icon) return;
+
+      toggle.addEventListener("click", function () {
+        var isOpen = !menu.classList.contains("hidden");
+
+        menu.classList.toggle("hidden");
+        icon.textContent = isOpen ? "menu" : "close";
+        toggle.setAttribute("aria-expanded", !isOpen);
+      });
+    })();
+  </script>
+</body>
+</html>
