@@ -12,7 +12,8 @@ Website profil destinasi wisata alam di Sentul, Bogor. Menampilkan hutan pinus, 
 
 | Halaman | File | Deskripsi |
 |---------|------|-----------|
-| **Beranda** | `index.html` | Hero carousel (3 slide otomatis + tombol prev/next + dots), section tentang taman, grid 4 aktivitas (camping, gathering, pre-wedding, trekking), footer |
+| **Beranda** | `index.html` | Hero carousel (3 slide otomatis + tombol prev/next + dots), 
+section tentang taman, grid 4 aktivitas (camping, gathering, pre-wedding, trekking), footer |
 | **Tentang** | `about.html` | Hero section, misi & cerita, 3 pilar keberlanjutan (konservasi hutan, nol sampah, edukasi lingkungan) |
 | **Aktivitas** | `activities.html` | Grid bento 4 aktivitas (camping klasik, glamping, trekking, outbound) + modal detail masing-masing dengan fasilitas, itinerary, harga, dan tombol pesan WhatsApp |
 | **Fasilitas** | `facilities.html` | Bento grid fasilitas: pemandian air panas alami, keamanan 24/7, kafe alam, parkir luas |
